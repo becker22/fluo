@@ -142,7 +142,7 @@ function inicio() {
   <h1>Entrenador</h1><div class="t2"><span>SIC · 1er parcial · TP 1 a 7</span></div>
   <p class="baj">${BANCO.length} preguntas para <b>entender</b> el 1er parcial (y el recuperatorio). Con el tipo <b>★ lo que me cuesta</b> practicás solo regularizadoras, definiciones, pasivos, previsiones, exposición, monetarias y RECPAM. Además: qué prefijo y qué cuenta, qué caso de devengado es, en qué rubro va con la NUA, y los ejercicios de los parciales 2024 y 2025 paso a paso. Salen de los exámenes, los TP 2026 y la teoría de cátedra.</p>
   <div class="caja diag"><h3>¿qué me cuesta más? · diagnóstico (25-30 min)</h3>
-    <p style="margin:0">${TEMAS.length * 2} preguntas, 2 de cada uno de los ${TEMAS.length} temas, sin corrección hasta el final. Al terminar te ordena los temas <b>del más flojo al más firme</b> y te deja practicar cada uno.</p>
+    <p style="margin:0">${TEMAS.length * 2} preguntas, 2 de cada uno de los ${TEMAS.length} temas, sin corrección hasta el final. Al terminar te muestra la <b>respuesta correcta</b> de cada una que erraste y te ordena los temas <b>del más flojo al más firme</b> y te deja practicar cada uno.</p>
     <div class="acc"><button class="btn prim" id="diag">Hacer el diagnóstico</button></div>
     <div class="mapa">${mapa}</div></div>
   <div class="caja"><h3>1 · leé primero (15 min)</h3><p style="margin:0">Dónde están los puntos, la idea que ordena todo, los moldes de ejercicio y lo que costó en 2026.</p>
@@ -158,10 +158,13 @@ function inicio() {
     <p style="margin:0">40 preguntas: 14 de devengado, caja y créditos, 16 de bienes de cambio a PN y 10 de modelos e inflación, <b>80 minutos</b>, sin corrección hasta el final.
     Nota sobre 100; se aprueba con <b>60</b>. «Una o más» y los ejercicios suman puntaje parcial. Las de «¿por qué?» no entran: practicalas aparte. El parcial real es escrito; esto entrena las decisiones y los moldes, no la letra de la cuenta.</p>
     <div class="acc"><button class="btn prim" id="sim">Empezar simulacro</button></div></div>
+  <div class="caja"><h3>4 · todas las respuestas</h3><p style="margin:0">Cada pregunta con su <b>respuesta correcta</b> y la explicación, ordenadas por tema. Para leer de corrido antes de practicar o para repasar el día anterior.</p>
+    <div class="acc"><button class="btn prim" id="resp">Ver todas las respuestas →</button></div></div>
   <div class="caja"><h3>tu progreso</h3><div class="est">${est}</div>
     <div class="acc"><button class="btn chico rojo" id="borrar">Borrar progreso</button></div>
     <p class="ayuda">Atajos: teclas 1-5 eligen opción · V / F en verdadero o falso · Enter comprueba y pasa a la siguiente.</p></div>`;
   $('#guia').onclick = guia;
+  $('#resp').onclick = () => respuestas(EST.tema, EST.tipos === 'nuevo');
   $('#tema').onchange = e => { EST.tema = e.target.value; };
   $('#diag').onclick = diagnostico;
   document.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => practicarTema(b.dataset.pt));
@@ -183,6 +186,33 @@ function practicarTema(id) { EST.tema = id; EST.mods = [...MODS]; EST.tipos = 't
 function diagnostico() {
   let qs = []; for (const [id] of TEMAS) qs = qs.concat(mezclar(BANCO.filter(q => q.tema === id && q.t !== 'por')).slice(0, 2));
   empezar(mezclar(qs), 'simulacro'); S.diag = true; S.fin = Date.now() + 30 * 60 * 1000; tic();
+}
+
+function laCorrecta(q) {
+  if (q.t === 'vf') return `Respuesta: <b>${q.ok ? 'Verdadero' : 'Falso'}</b>`;
+  if (q.t === 'una') return `Respuesta: <b>${q.ops[q.ok]}</b>`;
+  if (q.t === 'varias') return `Respuestas: <b>${q.ok.map(k => q.ops[k]).join(' · ')}</b>`;
+  if (q.t === 'caso') return q.partes.map(p => `${p[0]} → <b>${p[2].map(k => p[1][k]).join(' o ')}</b>`).join('<br>');
+  if (q.t === 'clasif') return q.items.map(it => `${it[0]} → <b>${q.cats[it[1]]}</b>`).join('<br>');
+  return '<i>Lo que tiene que estar en tu respuesta:</i>';
+}
+function respuestas(tema, foco) {
+  if (S && S.timer) clearInterval(S.timer); S = null;
+  const qs = BANCO.filter(q => (!tema || q.tema === tema) && (!foco || q.foco));
+  const bloques = TEMAS.map(([id, nom]) => { const g = qs.filter(q => q.tema === id); if (!g.length) return '';
+    return `<h2>${nom}</h2>` + g.map((q, k) => `<div class="fb"><div class="ayuda">${k + 1} · ${TIPO[q.t]}</div><div><b>${q.q}</b></div>
+      ${q.t === 'una' || q.t === 'varias' ? `<div class="ayuda">opciones: ${q.ops.join(' · ')}</div>` : ''}
+      <div style="margin-top:6px">${laCorrecta(q)}</div><div style="margin-top:4px">${q.e || ''}</div>${q.f ? `<div class="fte">— ${q.f}</div>` : ''}</div>`).join(''); }).join('');
+  $('#app').innerHTML = `<div class="top"><button class="btn chico" id="salir">← inicio</button><span class="tipo">${qs.length} preguntas con su respuesta</span></div>
+    <h1>Respuestas</h1>
+    <div class="fila"><span class="etq">tema</span><select id="rtema" class="sel-tema"><option value="">todos los temas</option>${TEMAS.map(([id, nom]) => `<option value="${id}" ${tema === id ? 'selected' : ''}>${nom}</option>`).join('')}</select></div>
+    <div class="fila"><span class="etq">mostrar</span><button class="btn chico ${foco ? '' : 'sel'}" id="rtodo">todo</button><button class="btn chico ${foco ? 'sel' : ''}" id="rfoco">★ lo que me cuesta</button></div>
+    <div class="guia">${bloques || '<p>No hay preguntas con ese filtro.</p>'}</div>
+    <div class="acc"><button class="btn prim" id="ya">Listo: a practicar →</button></div>`;
+  $('#salir').onclick = inicio; $('#ya').onclick = inicio;
+  $('#rtema').onchange = e => respuestas(e.target.value, foco);
+  $('#rtodo').onclick = () => respuestas(tema, false); $('#rfoco').onclick = () => respuestas(tema, true);
+  window.scrollTo(0, 0);
 }
 
 function guia() {
