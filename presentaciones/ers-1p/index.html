@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ERS · Primer parcial · Presentación Pro</title>
+<meta name="theme-color" content="#1A1833">
+<link rel="icon" href="../../icons/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/fuentes.css">
+<link rel="stylesheet" href="../../pres/pres.css">
+<style>:root{--deck:#E8368F}</style>
+</head>
+<body>
+<main class="escenario" id="escenario" aria-live="polite"></main>
+<noscript><p style="padding:24px">La presentación necesita JavaScript.</p></noscript>
+<script src="../../vendor/gsap.min.js"></script>
+<script src="../../vendor/SplitText.min.js"></script>
+<script src="../../vendor/DrawSVGPlugin.min.js"></script>
+<script src="../../vendor/rough.js"></script>
+<script src="datos.js"></script>
+<script>window.fxConfeti = function () { document.dispatchEvent(new Event('pres:confeti')); };</script>
+<script src="viz.js"></script>
+<script type="module">import { montar } from '../../pres/pres.js'; montar(window.PRES);</script>
+</body>
+</html>

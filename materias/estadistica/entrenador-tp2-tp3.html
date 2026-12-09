@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrenador · TP 2, 3 y 4</title>
+<style>
+@font-face{font-family:Mano;src:url(data:font/woff2;base64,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) format('woff2')}
+:root{--papel:#F6F1E4;--hoja:#FFFDF7;--tinta:#16150F;--tinta2:#5B5850;--linea:#D9D2BF;--imp:#FFD43B;
+  --ok:#2E8B57;--okf:#E7F4EC;--mal:#C0392B;--malf:#FBEAE8;--u2:#8B5CF6;--u3:#EC4899;--azul:#2563EB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);background-image:radial-gradient(#d6ccb3 1px,transparent 1.3px);
+  background-size:22px 22px;color:var(--tinta);font:16px/1.55 'Segoe UI',system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 80px}
+h1{font-family:Mano,'Segoe Script',cursive;font-weight:400;font-size:44px;line-height:1.05;margin:6px 0 6px}
+h1 mark,h2 mark{background:linear-gradient(transparent 45%,var(--imp) 45%,var(--imp) 88%,transparent 88%);color:inherit;padding:0 4px}
+.sub{color:var(--tinta2);margin:0 0 18px}
+.grupo{margin:26px 0 10px;font-family:Mano,cursive;font-size:28px}
+.grupo span{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tarjeta{background:var(--hoja);border:2px solid var(--tinta);border-radius:12px;padding:14px 14px 12px;cursor:pointer;
+  text-align:left;font:inherit;color:inherit;transition:transform .12s}
+.tarjeta:hover{transform:translateY(-2px)}
+.tarjeta b{display:block;font-size:17px;margin-bottom:4px}
+.tarjeta small{color:var(--tinta2);display:block;line-height:1.4}
+.tarjeta .cnt{margin-top:8px;font-size:13px;font-weight:700}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.btn{border:2px solid var(--tinta);background:var(--hoja);border-radius:9px;padding:8px 14px;font:inherit;font-weight:700;
+  cursor:pointer;color:var(--tinta)}
+.btn.prim{background:var(--tinta);color:var(--hoja)}
+.btn.chico{padding:5px 10px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.card{background:var(--hoja);border:2px solid var(--tinta);border-radius:12px;padding:14px 16px;margin:12px 0}
+.enun{border-left:8px solid var(--acento,var(--u2))}
+.kick{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--tinta2);margin-bottom:4px}
+.paso{position:relative}
+.paso.bloq{opacity:.35;pointer-events:none}
+.paso.ok{border-color:var(--ok);background:var(--okf)}
+.paso .n{position:absolute;left:-12px;top:-12px;width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;
+  font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.paso.ok .n{background:var(--ok)}
+.q{font-weight:600;margin-bottom:8px}
+.ins{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.ins label{display:flex;flex-direction:column;font-size:13px;color:var(--tinta2);font-weight:700}
+input.v{width:130px;font:inherit;font-size:17px;padding:6px 8px;border:2px solid var(--tinta);border-radius:8px;background:#fff}
+input.v.bien{border-color:var(--ok);background:var(--okf)}
+input.v.mal{border-color:var(--mal);background:var(--malf)}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{border:2px solid var(--tinta);background:#fff;border-radius:9px;padding:7px 12px;font:inherit;cursor:pointer}
+.op.bien{border-color:var(--ok);background:var(--okf);font-weight:800}
+.op.mal{border-color:var(--mal);background:var(--malf);text-decoration:line-through}
+.acc{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.fb{margin-top:10px;font-size:15px;display:none}
+.fb.on{display:block}
+.fb.pista{color:var(--mal)}
+.sol{margin-top:10px;padding:10px 12px;border-left:5px solid var(--ok);background:#fff;border-radius:6px;display:none}
+.sol.on{display:block}
+pre{font-family:Consolas,ui-monospace,monospace;font-size:14px;white-space:pre-wrap;margin:6px 0}
+table.t{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+table.t th,table.t td{border:1.5px solid var(--tinta);padding:5px 10px;text-align:center}
+table.t th{background:#EFE9D8}
+table.t input.v{width:84px;font-size:15px;padding:4px 6px}
+.expl textarea{width:100%;min-height:90px;font:inherit;padding:8px;border:2px solid var(--tinta);border-radius:8px}
+.modelo{margin-top:10px;padding:12px;border-radius:8px;background:#FFF6CC;border:2px dashed var(--tinta);display:none}
+.modelo.on{display:block}
+.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;color:#fff}
+.racha{margin-left:auto;font-family:Mano,cursive;font-size:22px}
+@media(max-width:560px){h1{font-size:34px}input.v{width:110px}}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+/* ═══ ENTRENADOR TP 2 Y 3 · Estadística CA ═══
+   Cada ejercitador genera un ejercicio nuevo con otros números («Otro ejercicio»), lo divide en los pasos que
+   pide el parcial y corrige cada paso. Al final: «Decilo vos» y la explicación modelo para comparar.
+   Todo local: funciona sin conexión. El progreso queda en este navegador. */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const mezclar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const f = (x, d = 4) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d).replace('.', ',');
+const fe = x => Number.isInteger(x) ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : f(x, 2);
+const fp = x => f(100 * x, 2) + ' %';
+function leer(s) {
+  s = String(s).trim().replace(/\s/g, '');
+  if (!s) return NaN;
+  let pct = false;
+  if (s.endsWith('%')) { pct = true; s = s.slice(0, -1); }
+  if ((s.includes('.') && s.includes(',')) || (s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '').replace(',', '.');
+  else s = s.replace(',', '.');
+  let v;
+  if (s.includes('/')) { const [a, b] = s.split('/').map(Number); v = a / b; } else v = Number(s);
+  return pct ? v / 100 : v;
+}
+const cerca = (u, t, tol) => Math.abs(u - t) <= (tol ?? Math.max(0.0015, Math.abs(t) * 0.006));
+const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+const bp = (k, n, p) => C(n, k) * p ** k * (1 - p) ** (n - k);
+const bsum = (n, p, fn) => { let s = 0; for (let k = 0; k <= n; k++) if (fn(k)) s += bp(k, n, p); return s; };
+const pp = (k, l) => { let r = Math.exp(-l); for (let i = 1; i <= k; i++) r *= l / i; return r; };
+const psum = (l, fn) => { let s = 0; for (let k = 0; k <= 300; k++) if (fn(k)) s += pp(k, l); return s; };
+const tabla = (cols, filas) => `<table class="t"><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${filas.map(r => `<tr>${r.map((c, j) => j ? `<td>${c}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+
+/* ── frases para variables enteras ── */
+function frase(n, g, plural, sing, tipos, lam) {
+  const t = pick(tipos);
+  const centro = lam ?? n / 2;
+  let k = Math.max(2, Math.min((lam ? Math.round(lam + 3) : n - 1), Math.round(centro + R(-2, 1))));
+  const una = g === 'f' ? 'una' : 'uno', ning = g === 'f' ? 'ninguna' : 'ninguno';
+  const D = {
+    exacto: [`exactamente ${k}`, plural, `X = ${k}`, x => x === k, [`X ≥ ${k}`, `X ≤ ${k}`, `X > ${k}`]],
+    almenos: [`al menos ${k}`, plural, `X ≥ ${k}`, x => x >= k, [`X > ${k}`, `X ≤ ${k}`, `X = ${k}`]],
+    alosumo: [`a lo sumo ${k}`, plural, `X ≤ ${k}`, x => x <= k, [`X < ${k}`, `X ≥ ${k}`, `X = ${k}`]],
+    masde: [`más de ${k}`, plural, `X ≥ ${k + 1}`, x => x >= k + 1, [`X ≥ ${k}`, `X ≤ ${k + 1}`, `X = ${k + 1}`]],
+    menosde: [`menos de ${k}`, plural, `X ≤ ${k - 1}`, x => x <= k - 1, [`X ≤ ${k}`, `X ≥ ${k - 1}`, `X = ${k - 1}`]],
+    ninguno: [ning, sing, `X = 0`, x => x === 0, [`X ≥ 1`, `X ≤ 1`, `X = 1`]],
+    alguno: [`al menos ${una}`, sing, `X ≥ 1  →  1 − P(X = 0)`, x => x >= 1, [`X = 1`, `X > 1`, `X ≤ 1`]],
+    mitad: [`más de la mitad (de ${n})`, plural, `X ≥ ${Math.floor(n / 2) + 1}`, x => x >= Math.floor(n / 2) + 1,
+            [`X ≥ ${Math.floor(n / 2)}`, `X ≤ ${Math.floor(n / 2) + 1}`, `X > ${Math.floor(n / 2) + 1}`]],
+  }[t];
+  return {tipo: t, txt: D[0], verbo: D[1], sym: D[2], fn: D[3], malas: [...new Set(D[4])].filter(m => m !== D[2]).slice(0, 3)};
+}
+function planteoDisc(fr, maxk, P, nom) {
+  if (fr.tipo === 'alguno') return `P(X ≥ 1) = 1 − P(X = 0) = 1 − ${f(P(0))} = ${f(1 - P(0))}`;
+  const ks = []; for (let k = 0; k <= maxk; k++) if (fr.fn(k)) ks.push(k);
+  if (ks.length > 6 && ks[0] > 0) {
+    const comp = []; for (let k = 0; k < ks[0]; k++) comp.push(k);
+    const s = comp.reduce((a, k) => a + P(k), 0);
+    return `${fr.sym.split('  ')[0]}: complemento\n1 − [${comp.map(k => `P(${k})`).join(' + ')}] = 1 − ${f(s)} = ${f(1 - s)}`;
+  }
+  const v = ks.map(k => P(k));
+  return `${ks.map(k => `P(${k})`).join(' + ')}\n= ${v.map(x => f(x)).join(' + ')}\n= ${f(v.reduce((a, b) => a + b, 0))}`;
+}
+
+/* ═══════════════════════ LOS EJERCITADORES ═══════════════════════ */
+const DR = {};
+
+/* TP 2 · 1 — armar la tabla desde datos sueltos */
+DR.tabla = {tp: 2, t: 'Armar la tabla desde datos sueltos', d: 'TP 2 ej. 3 · completar por resta y responder unión y las dos condicionales', gen() {
+  const ctx = pick([
+    {c: (n, r, c2, rc1) => `Un mayorista tiene <b>${n}</b> clientes: <b>${r}</b> hacen pedidos regulares, <b>${c2}</b> pagan con medio diferido y <b>${rc1}</b> son regulares y pagan al contado.`,
+     fil: ['Regular (R)', 'Esporádico'], col: ['Contado', 'Diferido (D)'], A: 'R', B: 'D', fa: 'haga pedidos regulares', fb: 'pague diferido', sa: 'hace pedidos regulares', sb: 'paga diferido', u: 'cliente'},
+    {c: (n, r, c2, rc1) => `Se encuestó a <b>${n}</b> alumnos: <b>${r}</b> trabajan, <b>${c2}</b> viajan en colectivo y <b>${rc1}</b> trabajan y no viajan en colectivo.`,
+     fil: ['Trabaja (T)', 'No trabaja'], col: ['No colectivo', 'Colectivo (C)'], A: 'T', B: 'C', fa: 'trabaje', fb: 'viaje en colectivo', sa: 'trabaja', sb: 'viaja en colectivo', u: 'alumno'},
+    {c: (n, r, c2, rc1) => `Un banco tiene <b>${n}</b> clientes inversores: <b>${r}</b> invierten en bonos (B), <b>${c2}</b> en un fondo común (F) y <b>${rc1}</b> en bonos pero no en el fondo.`,
+     fil: ['Bonos (B)', 'Sin bonos'], col: ['Sin fondo', 'Fondo (F)'], A: 'B', B: 'F', fa: 'invierta en bonos', fb: 'invierta en el fondo', sa: 'invierte en bonos', sb: 'invierte en el fondo', u: 'cliente'}]);
+  let n, r, c2, rc1, rB, eA, eB;
+  do {
+    n = pick([200, 250, 300, 400, 500]); r = 5 * Math.round(n * R(15, 45) / 500); c2 = 5 * Math.round(n * R(40, 80) / 500);
+    rc1 = R(1, Math.max(1, r - 1)); rB = r - rc1; eA = (n - c2) - rc1; eB = c2 - rB;
+  } while (rB < 1 || eA < 1 || eB < 1);
+  const c1 = n - c2, A = ctx.A, B = ctx.B;
+  const inp = a => ({a});
+  return {
+    enun: ctx.c(n, r, c2, rc1) + ' Se elige uno al azar.',
+    pasos: [
+      {q: 'Completá la tabla (lo que falta sale por resta).', tabla: {cols: ['', ...ctx.col, 'Total'],
+        filas: [[ctx.fil[0], rc1, inp(rB), r], [ctx.fil[1], inp(eA), inp(eB), inp(n - r)], ['Total', inp(c1), c2, n]]},
+       sol: `${A} ∩ ${B} = ${r} − ${rc1} = ${rB}\nTotal de la 1ª columna = ${n} − ${c2} = ${c1}\nAbajo a la izquierda = ${c1} − ${rc1} = ${eA}\nAbajo al medio = ${c2} − ${rB} = ${eB}\nTotal de la 2ª fila = ${n} − ${r} = ${n - r}`,
+       pista: 'Arrancá por la fila o la columna a la que le falta un solo número.'},
+      {q: `¿Qué tan probable es que un ${ctx.u} al azar ${ctx.fa}?  Escribí numerador, denominador y resultado.`,
+       ins: [['numerador', r, 0.5], ['denominador', n, 0.5], ['P', r / n]], sol: `P(${A}) = ${r} / ${n} = ${f(r / n)}   (marginal: total de la fila sobre el total)`},
+      {q: `¿Qué tan probable es que ${ctx.fa} <b>o</b> ${ctx.fb}?`,
+       ins: [['numerador', r + c2 - rB, 0.5], ['denominador', n, 0.5], ['P', (r + c2 - rB) / n]],
+       sol: `P(${A} ∪ ${B}) = P(${A}) + P(${B}) − P(${A} ∩ ${B})\n= (${r} + ${c2} − ${rB}) / ${n} = ${r + c2 - rB} / ${n} = ${f((r + c2 - rB) / n)}`,
+       pista: '«O» es unión: sumás los dos totales y restás la intersección, que si no se cuenta dos veces.'},
+      {q: `Si se sabe que <b>${ctx.sb}</b>, ¿qué tan probable es que ${ctx.fa}?`,
+       ins: [['numerador', rB, 0.5], ['denominador', c2, 0.5], ['P', rB / c2]],
+       sol: `P(${A} / ${B}) = P(${A} ∩ ${B}) / P(${B}) = ${rB} / ${c2} = ${f(rB / c2)}\nEl denominador es ${c2}: la condición deja sólo a los que ${ctx.sb}.`,
+       pista: 'Lo que «se sabe» es la condición: su total va abajo.'},
+      {q: `Y al revés: si se sabe que <b>${ctx.sa}</b>, ¿qué tan probable es que ${ctx.fb}?`,
+       ins: [['numerador', rB, 0.5], ['denominador', r, 0.5], ['P', rB / r]],
+       sol: `P(${B} / ${A}) = ${rB} / ${r} = ${f(rB / r)}\nMismo numerador, otro denominador: P(${A} / ${B}) ≠ P(${B} / ${A}).`}],
+    modelo: `«P(${A} / ${B}) = ${f(rB / c2)}: de los ${ctx.u}s que ${ctx.sb}, el ${fp(rB / c2)} ${ctx.sa}. El denominador es ${c2} y no ${n} porque la condición restringe el grupo a los que ${ctx.sb}. En cambio, P(${B} / ${A}) = ${f(rB / r)} usa como total a los ${r} que ${ctx.sa}: misma intersección, otra condición.»`};
+}};
+
+/* TP 2 · 2 — ¿cuál es el denominador? */
+DR.denom = {tp: 2, t: '¿Cuál es el denominador?', d: 'TP 2 ej. 1 y 5 · marginal, conjunta, unión y condicional desde una tabla completa', gen() {
+  const ctx = pick([
+    {fil: ['Conforme', 'No conforme'], col: ['Administración', 'Ventas', 'Depósito'], u: 'empleado',
+     fr: ['esté conforme', 'no esté conforme'], fc: ['sea de Administración', 'sea de Ventas', 'sea de Depósito'],
+     sr: ['está conforme', 'no está conforme'], sc: ['es de Administración', 'es de Ventas', 'es de Depósito']},
+    {fil: ['No declarados', 'Declarados'], col: ['Norte', 'Centro', 'Sur'], u: 'estación',
+     fr: ['tenga empleados no declarados', 'tenga todo declarado'], fc: ['sea del norte', 'sea del centro', 'sea del sur'],
+     sr: ['tiene empleados no declarados', 'tiene todo declarado'], sc: ['es del norte', 'es del centro', 'es del sur']}]);
+  const M = [[R(8, 60), R(8, 60), R(8, 60)], [R(20, 90), R(20, 90), R(20, 90)]];
+  const ft = M.map(r => r.reduce((a, b) => a + b, 0)), ct = [0, 1, 2].map(j => M[0][j] + M[1][j]), n = ft[0] + ft[1];
+  const tipos = mezclar(['marg', 'conj', 'cf', 'cc', 'union']).slice(0, 4);
+  const pasos = tipos.map(t => {
+    const i = R(0, 1), j = R(0, 2);
+    if (t === 'marg') return {q: `¿Qué tan probable es que una ${ctx.u === 'empleado' ? 'persona' : 'estación'} al azar ${ctx.fc[j]}?`,
+      ins: [['numerador', ct[j], 0.5], ['denominador', n, 0.5], ['P', ct[j] / n]], sol: `Marginal: total de la columna / total = ${ct[j]} / ${n} = ${f(ct[j] / n)}`};
+    if (t === 'conj') return {q: `¿Qué tan probable es que ${ctx.fr[i]} <b>y</b> ${ctx.fc[j]}?`,
+      ins: [['numerador', M[i][j], 0.5], ['denominador', n, 0.5], ['P', M[i][j] / n]], sol: `Conjunta («y»): la celda / el total = ${M[i][j]} / ${n} = ${f(M[i][j] / n)}`};
+    if (t === 'cf') return {q: `Si se sabe que <b>${ctx.sc[j]}</b>, ¿qué tan probable es que ${ctx.fr[i]}?`,
+      ins: [['numerador', M[i][j], 0.5], ['denominador', ct[j], 0.5], ['P', M[i][j] / ct[j]]],
+      sol: `Condicional: la celda / el total de la condición (columna) = ${M[i][j]} / ${ct[j]} = ${f(M[i][j] / ct[j])}`, pista: 'Lo que «se sabe» manda el denominador: es el total de esa columna.'};
+    if (t === 'cc') return {q: `Si se sabe que <b>${ctx.sr[i]}</b>, ¿qué tan probable es que ${ctx.fc[j]}?`,
+      ins: [['numerador', M[i][j], 0.5], ['denominador', ft[i], 0.5], ['P', M[i][j] / ft[i]]],
+      sol: `Condicional: la celda / el total de la condición (fila) = ${M[i][j]} / ${ft[i]} = ${f(M[i][j] / ft[i])}`, pista: 'Lo que «se sabe» manda el denominador: es el total de esa fila.'};
+    return {q: `¿Qué tan probable es que ${ctx.fr[i]} <b>o</b> ${ctx.fc[j]}?`,
+      ins: [['numerador', ft[i] + ct[j] - M[i][j], 0.5], ['denominador', n, 0.5], ['P', (ft[i] + ct[j] - M[i][j]) / n]],
+      sol: `Unión: (fila + columna − celda) / total = (${ft[i]} + ${ct[j]} − ${M[i][j]}) / ${n} = ${f((ft[i] + ct[j] - M[i][j]) / n)}`, pista: '«O»: sumá los dos totales y restá la celda que comparten.'};
+  });
+  return {
+    enun: `Tabla de una muestra (${ctx.u === 'empleado' ? 'empleados según conformidad y sector' : 'estaciones según empleados y zona'}):` +
+      tabla(['', ...ctx.col, 'Total'], [[ctx.fil[0], ...M[0], ft[0]], [ctx.fil[1], ...M[1], ft[1]], ['Total', ...ct, n]]),
+    pasos,
+    modelo: '«Toda probabilidad de una tabla es un cociente. Si dice «y», va la celda sobre el total. Si dice «o», sumo los dos totales, resto la celda y divido por el total. Si dice «si se sabe que…», esa condición es el grupo de referencia: su total va en el denominador y la celda arriba.»'};
+}};
+
+/* TP 2 · 3 — árbol: probabilidad total y Bayes */
+DR.arbol = {tp: 2, t: 'Árbol: probabilidad total y Bayes', d: 'TP 2 ej. 7, 8 y 9 · conjuntas, total y la condicional invertida', gen() {
+  const ctx = pick([
+    {intro: 'Una empresa tiene dos distribuidores.', g: ['local', 'regional'], verbo: 'reparte', ev: 'se atrasa', evn: 'llega a tiempo', E: 'R'},
+    {intro: 'Una fábrica tiene tres máquinas.', g: ['máquina A', 'máquina B', 'máquina C'], verbo: 'produce', ev: 'sale defectuosa', evn: 'sale bien', E: 'D'},
+    {intro: 'Una agencia vende tres tipos de pensión.', g: ['pensión completa', 'media pensión', 'sólo desayuno'], verbo: 'se lleva', ev: 'se queda más de 20 días', evn: 'se queda 20 días o menos', E: 'V'}]);
+  const k = ctx.g.length;
+  let sh;
+  do { sh = Array.from({length: k}, () => 5 * R(2, 12)); } while (sh.reduce((a, b) => a + b, 0) !== 100 && (sh[k - 1] = 100 - sh.slice(0, k - 1).reduce((a, b) => a + b, 0)) <= 5);
+  const pr = sh.map(x => x / 100), cond = ctx.g.map(() => R(2, 30) / 100);
+  const conj = pr.map((p, i) => p * cond[i]), tot = conj.reduce((a, b) => a + b, 0);
+  const j = R(0, k - 1), m = R(0, k - 1);
+  const E = ctx.E;
+  return {
+    enun: `${ctx.intro} ` + ctx.g.map((g, i) => `La <b>${g}</b> ${ctx.verbo} el <b>${sh[i]} %</b> y ${ctx.ev} el <b>${f(100 * cond[i], 0)} %</b> de las veces.`).join(' ') + ` Se elige un caso al azar. ${E} = «${ctx.ev}».`,
+    pasos: [
+      {q: 'Las ramas: calculá cada conjunta P(grupo ∩ ' + E + ') = P(grupo) × P(' + E + ' / grupo).',
+       ins: ctx.g.map((g, i) => [`${g}`, conj[i], 0.00015]),
+       sol: ctx.g.map((g, i) => `${g}: ${f(pr[i], 2)} × ${f(cond[i], 2)} = ${f(conj[i])}`).join('\n'), pista: 'Marginal por condicional, rama por rama.'},
+      {q: `Probabilidad total: ¿qué tan probable es que un caso al azar ${ctx.ev}?`, ins: [['P(' + E + ')', tot, 0.00015]],
+       sol: `P(${E}) = ${conj.map(x => f(x)).join(' + ')} = ${f(tot)}`, pista: 'Sumá las hojas que terminan en ' + E + '.'},
+      {q: `Bayes: si el caso <b>${ctx.ev}</b>, ¿qué tan probable es que sea de la <b>${ctx.g[j]}</b>?`, ins: [['P', conj[j] / tot]],
+       sol: `P(${ctx.g[j]} / ${E}) = P(${ctx.g[j]} ∩ ${E}) / P(${E}) = ${f(conj[j])} / ${f(tot)} = ${f(conj[j] / tot)}`, pista: 'La hoja de ese grupo, dividida por el total del paso anterior.'},
+      {q: `Y si <b>${ctx.evn}</b>, ¿qué tan probable es que sea de la <b>${ctx.g[m]}</b>?`, ins: [['P', pr[m] * (1 - cond[m]) / (1 - tot)]],
+       sol: `P(${ctx.g[m]} ∩ ${E}̄) = ${f(pr[m], 2)} × ${f(1 - cond[m], 2)} = ${f(pr[m] * (1 - cond[m]))}\nP(${E}̄) = 1 − ${f(tot)} = ${f(1 - tot)}\nP(${ctx.g[m]} / ${E}̄) = ${f(pr[m] * (1 - cond[m]))} / ${f(1 - tot)} = ${f(pr[m] * (1 - cond[m]) / (1 - tot))}`,
+       pista: 'Ahora la rama es la del complemento: 1 − el porcentaje del grupo.'}],
+    modelo: `«Dibujo el árbol: primero el grupo y después el resultado. Cada hoja es marginal × condicional. La probabilidad total de que ${ctx.ev} suma las hojas con ${E}: ${f(tot)}. Bayes da vuelta la condicional: si ${ctx.ev}, la probabilidad de que venga de la ${ctx.g[j]} es su hoja sobre ese total: ${f(conj[j] / tot)}.»`};
+}};
+
+/* TP 2 · 4 — independientes: al menos uno */
+DR.indep = {tp: 2, t: 'Independientes: ninguno y al menos uno', d: 'TP 2 ej. 6 · producto, complemento y valor esperado', gen() {
+  const p = mezclar([0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]).slice(0, 3);
+  const q = p.map(x => 1 - x);
+  const nin = q[0] * q[1] * q[2], tod = p[0] * p[1] * p[2];
+  const uno = p[0] * q[1] * q[2] + q[0] * p[1] * q[2] + q[0] * q[1] * p[2];
+  const m = pick([20, 50, 100]);
+  return {
+    enun: `Tres asesores aconsejan comprar un paquete de acciones con probabilidades <b>${f(p[0], 1)}</b>, <b>${f(p[1], 1)}</b> y <b>${f(p[2], 1)}</b>, de forma <b>independiente</b>.`,
+    pasos: [
+      {q: '¿Qué tan probable es que <b>ninguno</b> aconseje comprar?', ins: [['P', nin, 0.0006]],
+       sol: `P(ninguno) = ${f(q[0], 1)} × ${f(q[1], 1)} × ${f(q[2], 1)} = ${f(nin)}`, pista: 'Independientes: multiplicás los complementos.'},
+      {q: '¿Y que <b>al menos uno</b> aconseje comprar?', ins: [['P', 1 - nin, 0.0006]], sol: `P(al menos uno) = 1 − P(ninguno) = 1 − ${f(nin)} = ${f(1 - nin)}`, pista: '«Al menos uno»: complemento de «ninguno».'},
+      {q: '¿Que los <b>tres</b> aconsejen comprar?', ins: [['P', tod, 0.0006]], sol: `P(los tres) = ${f(p[0], 1)} × ${f(p[1], 1)} × ${f(p[2], 1)} = ${f(tod)}`},
+      {q: '¿Que <b>a lo sumo uno</b> aconseje comprar?', ins: [['P', nin + uno, 0.0006]],
+       sol: `A lo sumo uno = ninguno + exactamente uno\nexactamente uno = ${f(p[0], 1)}·${f(q[1], 1)}·${f(q[2], 1)} + ${f(q[0], 1)}·${f(p[1], 1)}·${f(q[2], 1)} + ${f(q[0], 1)}·${f(q[1], 1)}·${f(p[2], 1)} = ${f(uno)}\n${f(nin)} + ${f(uno)} = ${f(nin + uno)}`,
+       pista: 'Ninguno, o exactamente uno (hay tres maneras: sólo el primero, sólo el segundo, sólo el tercero).'},
+      {q: `De <b>${m}</b> paquetes, ¿cuántos se espera que ninguno aconseje (rechazados)?`, ins: [['cantidad', m * nin, 0.05]],
+       sol: `${m} × ${f(nin)} = ${f(m * nin, 2)} paquetes`}],
+    modelo: `«Como los asesores son independientes, la probabilidad de que pasen varias cosas a la vez es el producto. Ninguno: ${f(nin)}. Al menos uno se saca por el complemento: 1 − ${f(nin)} = ${f(1 - nin)}. De ${m} paquetes se esperan ${f(m * nin, 2)} rechazados (n × p).»`};
+}};
+
+/* TP 2 · 5 — traducir frases */
+DR.frases = {tp: 2, t: 'Traducí la frase a P(·)', d: 'TP 2 ej. 4 · «y», «o», «de los que», «sabiendo que»', gen() {
+  const O = ['P(A ∪ B)', 'P(A ∩ B)', 'P(B / A)', 'P(A / B)', 'P(Ā / B)', 'P(B̄ / A)'];
+  const set = pick([
+    {def: 'A = «el equipaje tiene artículos prohibidos» · B = «suena la alarma»', fr: [
+      ['El 98 % de los equipajes contiene prohibidos o activa la alarma.', 0], ['El 98 % de los equipajes contiene prohibidos y activa la alarma.', 1],
+      ['El 98 % de los equipajes con prohibidos activa la alarma.', 2], ['El 98 % de las veces que suena la alarma hay prohibidos.', 3],
+      ['El 2 % de las veces que suena la alarma no hay prohibidos.', 4], ['El 2 % de los equipajes con prohibidos no activa la alarma.', 5]]},
+    {def: 'A = «el cliente tiene tarjeta» · B = «el cliente compra online»', fr: [
+      ['El 40 % de los clientes tiene tarjeta o compra online.', 0], ['El 15 % de los clientes tiene tarjeta y compra online.', 1],
+      ['De los clientes con tarjeta, el 60 % compra online.', 2], ['Si un cliente compra online, la probabilidad de que tenga tarjeta es 0,7.', 3],
+      ['De los que compran online, el 30 % no tiene tarjeta.', 4], ['Sabiendo que tiene tarjeta, la probabilidad de que no compre online es 0,4.', 5]]}]);
+  return {
+    enun: set.def,
+    pasos: mezclar(set.fr).map(([t, k]) => ({q: `«${t}»`, ops: O, ok: k,
+      sol: k < 2 ? (k ? '«Y» = intersección: las dos cosas a la vez, sobre el total.' : '«O» = unión: una, la otra o las dos.') :
+        'La condición es lo que viene después de «de los…», «de las veces que…», «si…» o «sabiendo que…»: va a la derecha de la barra.'})),
+    modelo: '«Busco la condición: lo que viene después de «de los que», «de las veces que», «si» o «sabiendo que». Eso va a la derecha de la barra y su total es el denominador. Si no hay condición, «y» es intersección y «o» es unión.»'};
+}};
+
+/* TP 3 · 1 — distribución empírica */
+DR.empirica = {tp: 3, t: 'Distribución empírica: P, E(X) y D(X)', d: 'TP 3 ej. 1 y 13 · de la tabla a la probabilidad y la esperanza', gen() {
+  const ctx = pick([['visitantes por vehículo', 'vehículos'], ['personas por hogar', 'hogares'], ['productos por compra', 'compras'], ['días de estadía por cliente', 'clientes']]);
+  const xs = [1, 2, 3, 4, 5], fa = xs.map(() => 10 * R(2, 15)), n = fa.reduce((a, b) => a + b, 0), pr = fa.map(x => x / n);
+  const x0 = R(1, 5), a = R(1, 3), b = R(a + 1, 5);
+  const pab = pr.slice(a - 1, b).reduce((s, x) => s + x, 0);
+  const E = xs.reduce((s, x, i) => s + x * pr[i], 0), V = xs.reduce((s, x, i) => s + (x - E) ** 2 * pr[i], 0);
+  const m = pick([50, 100, 200]);
+  return {
+    enun: `Muestra de ${ctx[1]}: X = ${ctx[0]}.` + tabla(['X', ...xs], [['N° de ' + ctx[1], ...fa]]),
+    pasos: [
+      {q: `¿Cuántos ${ctx[1]} hay en la muestra?`, ins: [['n', n, 0.5]], sol: `n = ${fa.join(' + ')} = ${n}`},
+      {q: `Estimá P(X = ${x0}).`, ins: [['P', pr[x0 - 1]]], sol: `P(X = ${x0}) = ${fa[x0 - 1]} / ${n} = ${f(pr[x0 - 1])}`},
+      {q: `Estimá P(${a} ≤ X ≤ ${b}).`, ins: [['P', pab]], sol: `P(${a} ≤ X ≤ ${b}) = ${pr.slice(a - 1, b).map(x => f(x)).join(' + ')} = ${f(pab)}`, pista: 'Incluye los dos extremos: sumá desde ' + a + ' hasta ' + b + '.'},
+      {q: 'Calculá la esperanza E(X).', ins: [['E(X)', E, 0.01]], sol: `E(X) = Σ x·P(x) = ${xs.map((x, i) => `${x}·${f(pr[i])}`).join(' + ')} = ${f(E)}`},
+      {q: 'Calculá el desvío D(X).', ins: [['D(X)', Math.sqrt(V), 0.01]], sol: `V(X) = Σ (x − ${f(E, 2)})²·P(x) = ${f(V)}\nD(X) = √${f(V)} = ${f(Math.sqrt(V))}`, pista: 'Primero la varianza, después la raíz.'},
+      {q: `De los próximos ${m} ${ctx[1]}, ¿en cuántos se espera que ${a} ≤ X ≤ ${b}?`, ins: [['cantidad', m * pab, 0.1]], sol: `${m} × ${f(pab)} = ${f(m * pab, 2)}`}],
+    modelo: `«Estimo cada probabilidad con la frecuencia relativa. La frecuencia describe lo que pasó en la muestra; P(X = x) habla del próximo caso. P(${a} ≤ X ≤ ${b}) = ${f(pab)}: de cada ${m}, se esperan ${f(m * pab, 2)}. E(X) = ${f(E, 2)} es el promedio a largo plazo de ${ctx[0]}.»`};
+}};
+
+/* TP 3 · 2 — propiedades de E y V */
+DR.props = {tp: 3, t: 'Propiedades de E y V', d: 'TP 3 ej. 3 · E(aX + b) = aE + b · V(aX + b) = a²V', gen() {
+  const E = 5 * R(40, 120), V = 25 * R(80, 480);
+  const c = pick([{t: 'se duplique', a: 2, b: 0, y: 'Y = 2X'}, {t: `aumente en ${pick([50, 100, 200])} unidades`, a: 1, b: null, y: ''},
+                  {t: `aumente un ${pick([5, 10, 20])} %`, a: null, b: 0, y: ''}, {t: 'se reduzca a la mitad', a: 0.5, b: 0, y: 'Y = 0,5X'}]);
+  if (c.b === null) { c.b = +c.t.match(/\d+/)[0]; c.y = `Y = X + ${c.b}`; }
+  if (c.a === null) { const k = +c.t.match(/\d+/)[0]; c.a = 1 + k / 100; c.y = `Y = ${f(c.a, 2)}X`; }
+  const EY = c.a * E + c.b, VY = c.a ** 2 * V;
+  return {
+    enun: `La demanda mensual X tiene E(X) = <b>${fe(E)}</b> unidades y V(X) = <b>${fe(V)}</b>. Se prevé que el año próximo la demanda <b>${c.t}</b>.`,
+    pasos: [
+      {q: '¿Cómo se escribe la nueva variable?', ops: mezclar([c.y, `Y = X + ${f(c.a, 2)}`, `Y = ${c.a === 2 ? 3 : 2}X`].filter((v, i, s) => s.indexOf(v) === i)).concat([]), ok: null, okv: c.y,
+       sol: `${c.y}`},
+      {q: 'E(Y) =', ins: [['E(Y)', EY, 0.05]], sol: `E(Y) = ${f(c.a, 2)}·E(X) + ${c.b} = ${f(EY, 2)}`},
+      {q: 'V(Y) =', ins: [['V(Y)', VY, Math.max(0.5, VY * 0.001)]], sol: `V(Y) = ${f(c.a, 2)}²·V(X) = ${f(c.a ** 2, 4)} × ${fe(V)} = ${f(VY, 2)}` + (c.b ? `\nSumar ${c.b} no cambia la varianza.` : ''), pista: 'La constante que suma no cambia V; la que multiplica entra al cuadrado.'},
+      {q: 'D(Y) =', ins: [['D(Y)', Math.sqrt(VY), 0.05]], sol: `D(Y) = √${f(VY, 2)} = ${f(Math.sqrt(VY), 2)}  (= ${f(Math.abs(c.a), 2)} × D(X))`}],
+    modelo: `«${c.y}. La esperanza sigue a la transformación completa: E(Y) = ${f(c.a, 2)}·${fe(E)} + ${c.b} = ${f(EY, 2)}. La varianza sólo ve lo que multiplica, y al cuadrado: V(Y) = ${f(c.a ** 2, 4)}·${fe(V)} = ${f(VY, 2)}. Sumar una constante corre todo igual y no cambia la dispersión.»`};
+}};
+
+/* TP 3 · 3 — binomial con plantilla */
+DR.binom = {tp: 3, t: 'Binomial con la plantilla completa', d: 'TP 3 ej. 5 a 8 · X, distribución, parámetros, traducción, resultado, E y D', gen() {
+  const ctx = pick([
+    {c: (P, n) => `El ${P} % de las reservas de una aerolínea se cancela. Se toman ${n} reservas al azar.`, suj: 'reservas', g: 'f', vp: 'se cancelen', vs: 'se cancele', ind: 'se cancelan'},
+    {c: (P, n) => `El ${P} % de los clientes de un banco usa la app. Se eligen ${n} clientes al azar.`, suj: 'clientes', g: 'm', vp: 'usen la app', vs: 'use la app', ind: 'usan la app'},
+    {c: (P, n) => `Un proceso produce ${P} % de unidades defectuosas. Se revisan ${n} unidades al azar.`, suj: 'unidades', g: 'f', vp: 'sean defectuosas', vs: 'sea defectuosa', ind: 'son defectuosas'},
+    {c: (P, n) => `El ${P} % de los empleados está disconforme con el horario partido. Se entrevista a ${n} empleados al azar.`, suj: 'empleados', g: 'm', vp: 'estén disconformes', vs: 'esté disconforme', ind: 'están disconformes'},
+    {c: (P, n) => `Cada pedido al exterior llega en plazo con probabilidad ${f(P / 100, 2)}, en forma independiente. Este mes se envían ${n} pedidos.`, suj: 'pedidos', g: 'm', vp: 'lleguen en plazo', vs: 'llegue en plazo', ind: 'llegan en plazo'},
+    {c: (P, n) => `El ${P} % de los estudiantes aprueba la nivelación. Se eligen ${n} estudiantes al azar.`, suj: 'estudiantes', g: 'm', vp: 'aprueben', vs: 'apruebe', ind: 'aprueban'}]);
+  const P = pick([10, 15, 20, 25, 30, 40, 60, 70, 75, 80]), p = P / 100, n = R(5, 12);
+  const fr = frase(n, ctx.g, ctx.vp, ctx.vs, ['exacto', 'almenos', 'alosumo', 'masde', 'menosde', 'ninguno', 'alguno', 'mitad']);
+  const res = bsum(n, p, fr.fn);
+  return {
+    enun: `${ctx.c(P, n)} ¿Qué tan probable es que <b>${fr.txt}</b> ${fr.verbo}?`,
+    pasos: [
+      {q: 'Definí X: elegí la definición correcta.', ops: mezclar([`X = n° de ${ctx.suj} que ${ctx.ind} entre ${n}`, `X = proporción de ${ctx.suj} que ${ctx.ind}`, `X = probabilidad de que ${ctx.vs}`]), okv: `X = n° de ${ctx.suj} que ${ctx.ind} entre ${n}`,
+       sol: 'X tiene que <b>contar</b> algo, en palabras del problema y con el tamaño de la muestra.'},
+      {q: '¿Qué distribución sigue X?', ops: ['Binomial', 'Poisson'], ok: 0,
+       sol: `Binomial: ${n} casos independientes, cada uno con dos resultados (${ctx.vs} o no) y la misma probabilidad p.`},
+      {q: 'Parámetros:', ins: [['n', n, 0.5], ['p', p, 0.001]], sol: `X ~ B(n = ${n}; p = ${f(p, 2)})`},
+      {q: `Traducí «${fr.txt}»:`, ops: mezclar([fr.sym, ...fr.malas]), okv: fr.sym,
+       sol: `«${fr.txt}» → ${fr.sym}`, pista: '«Al menos» incluye el valor; «más de» no lo incluye.'},
+      {q: 'Calculá la probabilidad (con la fórmula o la app).', ins: [['P', res, 0.002]],
+       sol: `P(X = k) = C(${n}, k) · ${f(p, 2)}ᵏ · ${f(1 - p, 2)}^(${n}−k)\n` + planteoDisc(fr, n, k => bp(k, n, p))},
+      {q: 'Esperanza y desvío de X:', ins: [['E(X)', n * p, 0.01], ['D(X)', Math.sqrt(n * p * (1 - p)), 0.01]],
+       sol: `E(X) = n·p = ${n} × ${f(p, 2)} = ${f(n * p, 2)}\nD(X) = √(n·p·q) = √(${n} × ${f(p, 2)} × ${f(1 - p, 2)}) = ${f(Math.sqrt(n * p * (1 - p)), 4)}`}],
+    modelo: `«X = n° de ${ctx.suj} que ${ctx.ind} entre ${n}. Es binomial con n = ${n} y p = ${f(p, 2)} porque son ${n} casos independientes con dos resultados y la misma probabilidad. Lo pedido es P(${fr.sym.split('  ')[0]}) = ${f(res)}: la probabilidad de que ${fr.txt} ${fr.verbo} es ${f(res)}. En promedio se esperan ${f(n * p, 2)} ${ctx.suj} que ${ctx.ind}.»`};
+}};
+
+/* TP 3 · 4 — Poisson con λ ajustado */
+DR.poisson = {tp: 3, t: 'Poisson con λ ajustado', d: 'TP 3 ej. 9 a 12 · llevar λ al intervalo de la pregunta', gen() {
+  const ctx = pick([
+    {c: r => `Un call center recibe en promedio ${r} llamadas por hora.`, h: true, suj: 'llamadas', g: 'f', vp: 'entren', vs: 'entre', ind: 'entran'},
+    {c: r => `A un peaje llegan en promedio ${r} autos por hora.`, h: true, suj: 'autos', g: 'm', vp: 'lleguen', vs: 'llegue', ind: 'llegan'},
+    {c: r => `Una tienda online recibe en promedio ${r} pedidos por hora.`, h: true, suj: 'pedidos', g: 'm', vp: 'entren', vs: 'entre', ind: 'entran'},
+    {c: r => `Un hospital atiende en promedio ${r} emergencias por día.`, h: false, suj: 'emergencias', g: 'f', vp: 'lleguen', vs: 'llegue', ind: 'llegan'}]);
+  let lam, rate, inter, cuenta;
+  if (ctx.h) { lam = pick([2, 3, 4, 5, 6, 8]); const t = pick([5, 10, 15, 20, 30]); rate = lam * 60 / t; inter = `en ${t} minutos`; cuenta = `${rate} / 60 × ${t} = ${lam}`; }
+  else { rate = pick([2, 3, 4]); const t = pick([2, 3]); lam = rate * t; inter = `en ${t} días`; cuenta = `${rate} × ${t} = ${lam}`; }
+  const fr = frase(0, ctx.g, ctx.vp, ctx.vs, ['exacto', 'almenos', 'alosumo', 'masde', 'menosde', 'ninguno', 'alguno'], lam);
+  const res = psum(lam, fr.fn);
+  return {
+    enun: `${ctx.c(rate)} Los ${ctx.suj} siguen un proceso de Poisson. ¿Qué tan probable es que <b>${inter}</b> ${fr.txt} ${fr.verbo}?`,
+    pasos: [
+      {q: '¿Qué distribución sigue X = n° de ' + ctx.suj + ' que ' + ctx.ind + ' ' + inter + '?', ops: ['Binomial', 'Poisson'], ok: 1,
+       sol: 'Poisson: cuenta eventos en un intervalo, con una tasa promedio. No hay un n fijo de casos.'},
+      {q: `¿Cuánto vale λ para el intervalo de la pregunta (${inter})?`, ins: [['λ', lam, 0.01]], sol: `λ = ${cuenta}\nλ es el número medio de ${ctx.suj} ${inter}.`, pista: 'λ es proporcional al intervalo: pasá la tasa a la unidad de la pregunta.'},
+      {q: `Traducí «${fr.txt}»:`, ops: mezclar([fr.sym, ...fr.malas]), okv: fr.sym, sol: `«${fr.txt}» → ${fr.sym}`},
+      {q: 'Calculá la probabilidad.', ins: [['P', res, 0.002]], sol: `P(X = k) = e^(−${lam}) · ${lam}ᵏ / k!\n` + planteoDisc(fr, 60, k => pp(k, lam))},
+      {q: 'Esperanza y desvío de X:', ins: [['E(X)', lam, 0.01], ['D(X)', Math.sqrt(lam), 0.01]], sol: `E(X) = V(X) = λ = ${lam}     D(X) = √${lam} = ${f(Math.sqrt(lam))}`}],
+    modelo: `«X = n° de ${ctx.suj} que ${ctx.ind} ${inter}. Es Poisson porque cuenta eventos en un intervalo con una tasa promedio. λ se ajusta al intervalo: ${cuenta}. Lo pedido es P(${fr.sym.split('  ')[0]}) = ${f(res)}.»`};
+}};
+
+/* TP 3 · 5 — ¿binomial o Poisson? */
+DR.cual = {tp: 3, t: '¿Binomial o Poisson? Y su parámetro', d: 'TP 3 · reconocer el modelo y escribir n, p o λ', gen() {
+  const B = [
+    ['De 12 pacientes, n° que responde al tratamiento (cada uno responde con 0,7).', 0, 'n', 12], ['N° de clientes que entran a un local en 10 minutos (entran 6 por hora).', 1, 'λ', 1],
+    ['N° de errores tipográficos en una página (promedio: 2 por página).', 1, 'λ', 2], ['De 8 lámparas, n° de defectuosas (el 5 % sale defectuoso).', 0, 'n', 8],
+    ['N° de accidentes en una ruta en dos semanas (promedio: 3 por semana).', 1, 'λ', 6], ['De 20 votantes, n° que apoya al candidato (35 % lo apoya).', 0, 'n', 20],
+    ['N° de mails que llegan en 15 minutos (llegan 12 por hora).', 1, 'λ', 3], ['De 15 piezas revisadas, n° que pasa el control (pasa el 90 %).', 0, 'n', 15],
+    ['N° de reservas online en 2 días (promedio: 3 por día).', 1, 'λ', 6], ['De 6 pedidos, n° que llega en plazo (cada uno con 0,75).', 0, 'n', 6]];
+  const sel = mezclar(B).slice(0, 4);
+  return {
+    enun: 'Para cada variable: ¿binomial o Poisson? Y después su parámetro principal (n o λ).',
+    pasos: sel.flatMap(([t, m, par, v]) => [
+      {q: t, ops: ['Binomial', 'Poisson'], ok: m, sol: m ? 'Poisson: cuenta eventos en un intervalo; no hay n casos.' : 'Binomial: n casos con dos resultados y la misma p.'},
+      {q: `Para esa variable, ${par} =`, ins: [[par, v, 0.01]], sol: m ? `λ = ${v} (la media ajustada al intervalo de la variable)` : `n = ${v} casos`}]),
+    modelo: '«Si hay un número fijo de casos y en cada uno pasa o no pasa algo con la misma probabilidad, es binomial (n, p). Si cuento cuántas veces pasa algo en un intervalo de tiempo o espacio, sin tope, es Poisson (λ, ajustado al intervalo).»'};
+}};
+
+/* TP 3 · 6 — Poisson → binomial */
+DR.combo = {tp: 3, t: 'Poisson → binomial: ¿en cuántos días?', d: 'TP 3 ej. 13 D · la Poisson da p, la binomial cuenta días', gen() {
+  const lam = pick([0.5, 1, 1.5, 2, 3]), n = pick([10, 20, 30]), alguna = Math.random() < 0.6;
+  const p = alguna ? 1 - Math.exp(-lam) : Math.exp(-lam);
+  const txt = alguna ? 'al menos una reserva' : 'ninguna reserva';
+  return {
+    enun: `Un hotel recibe en promedio <b>${f(lam, 1)}</b> reservas online por día (Poisson). De <b>${n}</b> días al azar, ¿en cuántos se espera <b>${txt}</b>?`,
+    pasos: [
+      {q: `Para un día: p = P(${txt}) =`, ins: [['p', p, 0.0015]], sol: alguna ? `p = P(X ≥ 1) = 1 − P(X = 0) = 1 − e^(−${f(lam, 1)}) = ${f(p)}` : `p = P(X = 0) = e^(−${f(lam, 1)}) = ${f(p)}`, pista: 'X = reservas en un día ~ Poisson(λ). Para «ninguna», P(X = 0) = e^(−λ).'},
+      {q: `Y = n° de días con ${txt}, entre ${n}. ¿Qué distribución sigue?`, ops: [`Binomial(n = ${n}; p = ${f(p)})`, `Poisson(λ = ${f(lam, 1)})`, `Poisson(λ = ${f(n * lam, 1)})`], ok: 0,
+       sol: `Binomial: ${n} días, cada uno con la misma probabilidad p de tener ${txt}.`},
+      {q: '¿En cuántos días se espera? E(Y) =', ins: [['E(Y)', n * p, 0.05]], sol: `E(Y) = n·p = ${n} × ${f(p)} = ${f(n * p, 2)} días`}],
+    modelo: `«La Poisson me da la probabilidad para un día: p = ${f(p)}. Con esa p, cuántos días de ${n} tienen ${txt} es una binomial B(${n}; ${f(p)}), y lo esperado es n·p = ${f(n * p, 2)} días.»`};
+}};
+
+/* ═══════════════════════ TP 4 · NORMAL Y EXPONENCIAL ═══════════════════════ */
+function Phi(z) {   // Abramowitz-Stegun 7.1.26: error < 2·10⁻⁷
+  const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+}
+function zDe(p) { let a = -8, b = 8; for (let i = 0; i < 80; i++) { const m = (a + b) / 2; if (Phi(m) < p) a = m; else b = m; } return (a + b) / 2; }
+const z2 = z => Math.round(z * 100) / 100;          // z como se busca en la tabla
+const fz = z => f(z, 2);
+const CTXN = [
+  {v: 'el tiempo del cierre contable diario', mu: 15, s: 3, u: 'minutos', d: 2, bajo: 'más rápidos', alto: 'más lentos', caso: 'cierres'},
+  {v: 'el puntaje de una prueba de aptitud', mu: 85, s: 5, u: 'puntos', d: 1, bajo: 'más bajos', alto: 'más altos', caso: 'postulantes'},
+  {v: 'el n° de consultas diarias a una web', mu: 1000, s: 32, u: 'consultas', d: 0, bajo: 'más bajos', alto: 'más altos', caso: 'días'},
+  {v: 'el tiempo de viaje a la oficina', mu: 30, s: 5, u: 'minutos', d: 2, bajo: 'más rápidos', alto: 'más lentos', caso: 'viajes'},
+  {v: 'la vida útil de una batería', mu: 36, s: 8, u: 'meses', d: 1, bajo: 'que menos duran', alto: 'que más duran', caso: 'baterías', fem: true},
+  {v: 'el gasto mensual en publicidad de una pyme', mu: 3, s: 1.02, u: 'millones de $', d: 2, bajo: 'más bajos', alto: 'más altos', caso: 'pymes', fem: true}];
+const redon = (x, d) => Math.round(x * 10 ** d) / 10 ** d;
+const fv = (x, d) => d ? f(x, d) : fe(Math.round(x));
+const los = c => (c.fem ? 'las ' : 'los ') + c.caso;
+const ajG = (c, t) => c.fem ? t.replace('más bajos', 'más bajas').replace('más altos', 'más altas').replace('más rápidos', 'más rápidas').replace('más lentos', 'más lentas') : t;
+const enunN = c => `<b>${c.v[0].toUpperCase() + c.v.slice(1)}</b> sigue una distribución normal con media <b>${fv(c.mu, c.d)}</b> y desvío <b>${fv(c.s, c.d)}</b> ${c.u}.`;
+
+/* TP 4 · 1 — de X a la probabilidad */
+DR.normP = {tp: 4, t: 'Normal: de X a la probabilidad', d: 'TP 4 ej. 1 a 5 · estandarizar, «se aleja», «supera», entre dos valores', gen() {
+  const c = pick(CTXN), tipo = pick(['menor', 'mayor', 'entre', 'aleja', 'alejaMas', 'supera']);
+  const val = z => redon(c.mu + z * c.s, c.d);
+  const zs = [-2, -1.5, -1.25, -1, -0.8, -0.5, -0.25, 0.25, 0.5, 0.8, 1, 1.25, 1.5, 2];
+  let txt, sym, malas, ins, ans, sol;
+  if (tipo === 'menor' || tipo === 'mayor') {
+    const a = val(pick(zs)), z = (a - c.mu) / c.s;
+    const izq = Phi(z2(z));
+    ans = tipo === 'menor' ? izq : 1 - izq;
+    txt = tipo === 'menor' ? `sea menor que ${fv(a, c.d)}` : `supere ${fv(a, c.d)}`;
+    sym = tipo === 'menor' ? `P(X < ${fv(a, c.d)})` : `P(X > ${fv(a, c.d)})`;
+    malas = [tipo === 'menor' ? `P(X > ${fv(a, c.d)})` : `P(X < ${fv(a, c.d)})`, `P(X = ${fv(a, c.d)})`];
+    ins = [['z', z, 0.006]];
+    sol = `z = (${fv(a, c.d)} − ${fv(c.mu, c.d)}) / ${fv(c.s, c.d)} = ${fz(z)}\nΦ(${fz(z2(z))}) = ${f(izq)}` + (tipo === 'mayor' ? `\nP(X > ${fv(a, c.d)}) = 1 − ${f(izq)} = ${f(ans)}` : '');
+  } else if (tipo === 'entre') {
+    let za = pick(zs), zb = pick(zs); while (zb <= za) { za = pick(zs); zb = pick(zs); }
+    const a = val(za), b = val(zb), z1 = (a - c.mu) / c.s, zz = (b - c.mu) / c.s;
+    ans = Phi(z2(zz)) - Phi(z2(z1));
+    txt = `esté entre ${fv(a, c.d)} y ${fv(b, c.d)}`; sym = `P(${fv(a, c.d)} < X < ${fv(b, c.d)})`;
+    malas = [`P(X < ${fv(b, c.d)})`, `P(X > ${fv(a, c.d)})`];
+    ins = [['z₁', z1, 0.006], ['z₂', zz, 0.006]];
+    sol = `z₁ = ${fz(z1)}   z₂ = ${fz(zz)}\nΦ(${fz(z2(zz))}) − Φ(${fz(z2(z1))}) = ${f(Phi(z2(zz)))} − ${f(Phi(z2(z1)))} = ${f(ans)}`;
+  } else {
+    const k = pick([0.5, 1, 1.5, 2, 0.25]), dlt = redon(k * c.s, c.d), z = dlt / c.s, lo = redon(c.mu - dlt, c.d), hi = redon(c.mu + dlt, c.d);
+    const centro = Phi(z2(z)) - Phi(-z2(z));
+    if (tipo === 'aleja') { ans = centro; txt = `se aleje de su media en menos de ${fv(dlt, c.d)}`; sym = `P(${fv(lo, c.d)} < X < ${fv(hi, c.d)})`; malas = [`P(${fv(c.mu, c.d)} < X < ${fv(hi, c.d)})`, `P(X < ${fv(lo, c.d)}) + P(X > ${fv(hi, c.d)})`]; }
+    else if (tipo === 'alejaMas') { ans = 1 - centro; txt = `se aleje de su media en más de ${fv(dlt, c.d)}`; sym = `P(X < ${fv(lo, c.d)}) + P(X > ${fv(hi, c.d)})`; malas = [`P(${fv(lo, c.d)} < X < ${fv(hi, c.d)})`, `P(X > ${fv(hi, c.d)})`]; }
+    else { ans = Phi(z2(z)) - 0.5; txt = `supere a su media en menos de ${fv(dlt, c.d)}`; sym = `P(${fv(c.mu, c.d)} < X < ${fv(hi, c.d)})`; malas = [`P(${fv(lo, c.d)} < X < ${fv(hi, c.d)})`, `P(X > ${fv(hi, c.d)})`]; }
+    ins = [['z', z, 0.006]];
+    sol = `z = ${fv(dlt, c.d)} / ${fv(c.s, c.d)} = ${fz(z)}\n` + (tipo === 'supera' ? `Φ(${fz(z2(z))}) − 0,5 = ${f(ans)}` : `Φ(${fz(z2(z))}) − Φ(−${fz(z2(z))}) = ${f(centro)}` + (tipo === 'alejaMas' ? `\n1 − ${f(centro)} = ${f(ans)}  (las dos colas)` : ''));
+  }
+  const N = pick([200, 250, 500, 1000]);
+  return {
+    enun: `${enunN(c)} Sea X = ${c.v}. ¿Qué tan probable es que X ${txt}?`,
+    pasos: [
+      {q: 'Traducí lo pedido:', ops: mezclar([sym, ...malas]), okv: sym, sol: `${sym}`, pista: '«Se aleja» va a los dos lados de la media; «supera a la media en menos de» es un solo lado.'},
+      {q: 'Estandarizá: Z = (X − μ) / σ', ins, sol: ins.map(([l, a]) => `${l} = ${fz(a)}`).join('   '), pista: 'Restá la media y dividí por el desvío. El signo dice si está por debajo (−) o por encima (+).'},
+      {q: 'Buscá en la tabla y calculá la probabilidad:', ins: [['P', ans, 0.004]], sol, pista: 'La tabla da el área a la IZQUIERDA de z. Para «mayor que», 1 − Φ(z).'},
+      {q: `De ${fe(N)} ${c.caso}, ¿${c.fem ? 'cuántas' : 'cuántos'} se espera que cumplan eso?`, ins: [['cantidad', N * ans, Math.max(0.6, N * 0.004)]], sol: `${fe(N)} × ${f(ans)} = ${f(N * ans, 1)}`}],
+    modelo: `«X = ${c.v}, X ~ N(${fv(c.mu, c.d)}; ${fv(c.s, c.d)}). Lo pedido es ${sym}. Estandarizo con Z = (X − μ)/σ y busco el área en la tabla: ${f(ans)}. De ${fe(N)} ${c.caso} se esperan ${f(N * ans, 1)}.»`};
+}};
+
+/* TP 4 · 2 — del porcentaje al valor */
+DR.normX = {tp: 4, t: 'Normal: del porcentaje al valor', d: 'TP 4 ej. 1 b, 2 e-h, 6 · percentiles, cuartiles y el % central', gen() {
+  const c = pick(CTXN), tipo = pick(['bajo', 'alto', 'q1', 'q3', 'central']);
+  const p = pick([5, 10, 15, 20, 25, 30, 40]) / 100;
+  let txt, izq, extra = null;
+  if (tipo === 'bajo') { txt = `el valor máximo del ${f(100 * p, 0)} % de ${los(c)} ${ajG(c, c.bajo)}`; izq = p; }
+  else if (tipo === 'alto') { txt = `el valor mínimo del ${f(100 * p, 0)} % de ${los(c)} ${ajG(c, c.alto)}`; izq = 1 - p; }
+  else if (tipo === 'q1') { txt = 'el primer cuartil (Q1)'; izq = 0.25; }
+  else if (tipo === 'q3') { txt = 'el tercer cuartil (Q3)'; izq = 0.75; }
+  else { const cc = pick([0.8, 0.9, 0.95, 0.99]); txt = `los valores entre los que está el ${f(100 * cc, 0)} % central`; izq = (1 + cc) / 2; extra = cc; }
+  const z = zDe(izq), x = c.mu + z * c.s;
+  const tolx = Math.max(0.012 * c.s, c.d ? 0.5 * 10 ** -c.d : 0.6);
+  const pasos = [
+    {q: `¿Qué área queda a la IZQUIERDA del valor buscado${extra ? ' de arriba' : ''}?`, ins: [['área izquierda', izq, 0.0005]],
+     sol: tipo === 'alto' ? `«El mínimo del ${f(100 * p, 0)} % más alto» deja ${f(p, 2)} a la derecha → ${f(izq, 2)} a la izquierda.` :
+       extra ? `El ${f(100 * extra, 0)} % central deja ${f((1 - extra) / 2, 3)} en cada cola → a la izquierda del valor de arriba: ${f(izq, 3)}.` : `Área a la izquierda = ${f(izq, 2)}`,
+     pista: 'La tabla trabaja siempre con el área a la izquierda. «Los más altos» o «el mínimo de los mayores» deja el área a la derecha: restale a 1.'},
+    {q: 'Buscá z en el cuerpo de la tabla:', ins: [['z', z, 0.012]], sol: `Φ(z) = ${f(izq, 3)}  →  z = ${fz(z)}`},
+    extra ? {q: 'Despejá los dos valores: X = μ ± z·σ', ins: [['x₁', c.mu - z * c.s, tolx], ['x₂', x, tolx]],
+             sol: `x = ${fv(c.mu, c.d)} ± ${fz(z)} × ${fv(c.s, c.d)}\nx₁ = ${f(c.mu - z * c.s, 2)}   x₂ = ${f(x, 2)}`}
+          : {q: 'Despejá: X = μ + z·σ', ins: [['x', x, tolx]], sol: `x = ${fv(c.mu, c.d)} + (${fz(z)}) × ${fv(c.s, c.d)} = ${f(x, 2)} ${c.u}`, pista: 'Si z es negativa, el valor queda por debajo de la media.'}];
+  return {
+    enun: `${enunN(c)} Hallá ${txt}.`, pasos,
+    modelo: `«Me dan un porcentaje y busco un valor: primero traduzco a área a la izquierda (${f(izq, 3)}), busco z en el cuerpo de la tabla (${fz(z)}) y despejo X = μ + zσ = ${extra ? f(c.mu - z * c.s, 2) + ' y ' : ''}${f(x, 2)} ${c.u}.»`};
+}};
+
+/* TP 4 · 3 — Z y desvíos */
+DR.normZ = {tp: 4, t: 'Normal: Z, desvíos y «cuánto por encima»', d: 'TP 4 ej. 2 c-d, 4 c, 7 a, 11 II b · de X a Z y de Z a X', gen() {
+  const c = pick(CTXN);
+  const dir = Math.random() < 0.5;
+  if (dir) {
+    const zt = pick([-2.5, -1.8, -1.2, -0.8, -0.4, 0.6, 1.1, 1.5, 2, 3]), x = redon(c.mu + zt * c.s, c.d), z = (x - c.mu) / c.s;
+    return {
+      enun: `${enunN(c)} Un caso tuvo un valor de <b>${fv(x, c.d)}</b> ${c.u}.`,
+      pasos: [
+        {q: '¿Cuál es su valor Z?', ins: [['Z', z, 0.006]], sol: `Z = (${fv(x, c.d)} − ${fv(c.mu, c.d)}) / ${fv(c.s, c.d)} = ${fz(z)}`},
+        {q: '¿Está por encima o por debajo de la media?', ops: ['Por encima', 'Por debajo'], ok: z > 0 ? 0 : 1, sol: z > 0 ? 'Z positivo: por encima.' : 'Z negativo: por debajo.'},
+        {q: '¿A cuántos desvíos estándar de la media está?', ins: [['desvíos', Math.abs(z), 0.006]], sol: `${fz(Math.abs(z))} desvíos (el valor absoluto de Z)`},
+        {q: `¿Cuántos ${c.u} se separa de la media?`, ins: [['diferencia', Math.abs(x - c.mu), Math.max(0.01, 10 ** -c.d / 2)]], sol: `|${fv(x, c.d)} − ${fv(c.mu, c.d)}| = ${fv(Math.abs(x - c.mu), c.d)} ${c.u}`}],
+      modelo: `«Z = ${fz(z)}: el valor está a ${fz(Math.abs(z))} desvíos ${z > 0 ? 'por encima' : 'por debajo'} de la media, es decir ${fv(Math.abs(x - c.mu), c.d)} ${c.u} ${z > 0 ? 'más' : 'menos'} que el promedio.»`};
+  }
+  const z = pick([-2.33, -1.5, -1.3, -0.8, -0.5, 0.7, 1.3, 1.8, 2.1]), x = c.mu + z * c.s;
+  return {
+    enun: `${enunN(c)} Un caso tuvo un valor Z = <b>${fz(z)}</b>.`,
+    pasos: [
+      {q: `¿Cuántos ${c.u} ${z > 0 ? 'por encima' : 'por debajo'} de la media está?`, ins: [['diferencia', Math.abs(z) * c.s, Math.max(0.006, 10 ** -c.d / 2)]], sol: `|Z| × σ = ${fz(Math.abs(z))} × ${fv(c.s, c.d)} = ${f(Math.abs(z) * c.s, 2)}`},
+      {q: '¿Cuál fue su valor? X = μ + Z·σ', ins: [['X', x, Math.max(0.006, 10 ** -c.d / 2)]], sol: `X = ${fv(c.mu, c.d)} + (${fz(z)}) × ${fv(c.s, c.d)} = ${f(x, 2)} ${c.u}`, pista: 'Con Z negativo, se resta.'},
+      {q: '¿Qué tan probable es un valor igual o menor que ese?', ins: [['P', Phi(z), 0.003]], sol: `P(X ≤ ${f(x, 2)}) = Φ(${fz(z)}) = ${f(Phi(z))}`}],
+    modelo: `«Me dan Z y quiero X: despejo X = μ + Zσ = ${f(x, 2)}. Z = ${fz(z)} significa que está ${fz(Math.abs(z))} desvíos ${z > 0 ? 'por encima' : 'por debajo'} de la media.»`};
+}};
+
+/* TP 4 · 4 — condicional con la normal */
+DR.normCond = {tp: 4, t: 'Normal con condicional', d: 'TP 4 ej. 2 g y 3 c · P(A / B) = P(A ∩ B) / P(B)', gen() {
+  const c = pick(CTXN), tipo = pick(['sobreMedia', 'bajoMedia', 'espera']);
+  const k = pick([0.25, 0.5, 0.75, 1, 1.25]);
+  let enun, num, den, sNum, sDen;
+  if (tipo === 'sobreMedia') { const a = redon(c.mu + k * c.s, c.d); num = 1 - Phi(z2((a - c.mu) / c.s)); den = 0.5;
+    enun = `Si se sabe que el valor <b>superó la media</b>, ¿qué tan probable es que supere <b>${fv(a, c.d)}</b>?`; sNum = `P(X > ${fv(a, c.d)}) = 1 − Φ(${fz((a - c.mu) / c.s)}) = ${f(num)}`; sDen = 'P(X > μ) = 0,5'; }
+  else if (tipo === 'bajoMedia') { const a = redon(c.mu - k * c.s, c.d); num = 0.5 - Phi(z2((a - c.mu) / c.s)); den = 0.5;
+    enun = `Si se sabe que el valor quedó <b>por debajo de la media</b>, ¿qué tan probable es que supere <b>${fv(a, c.d)}</b>?`; sNum = `P(${fv(a, c.d)} < X < ${fv(c.mu, c.d)}) = 0,5 − Φ(${fz((a - c.mu) / c.s)}) = ${f(num)}`; sDen = 'P(X < μ) = 0,5'; }
+  else { const lo = redon(c.mu - k * c.s, c.d), hi = redon(c.mu + k * c.s, c.d); den = Phi(z2(k)) - Phi(-z2(k)); num = Phi(z2(k)) - 0.5;
+    enun = `De los casos que quedaron <b>entre ${fv(lo, c.d)} y ${fv(hi, c.d)}</b>, ¿qué proporción supera la media?`; sNum = `P(${fv(c.mu, c.d)} < X < ${fv(hi, c.d)}) = ${f(num)}`; sDen = `P(${fv(lo, c.d)} < X < ${fv(hi, c.d)}) = ${f(den)}`; }
+  return {
+    enun: `${enunN(c)} ${enun}`,
+    pasos: [
+      {q: 'Numerador: la probabilidad de la intersección (lo pedido Y la condición).', ins: [['P(A ∩ B)', num, 0.004]], sol: sNum, pista: 'Si «supera a» y «superó la media», la intersección es directamente el evento más chico.'},
+      {q: 'Denominador: la probabilidad de la condición.', ins: [['P(B)', den, 0.004]], sol: sDen},
+      {q: 'Resultado:', ins: [['P(A / B)', num / den, 0.008]], sol: `${f(num)} / ${f(den)} = ${f(num / den)}`}],
+    modelo: `«Es una condicional: P(A / B) = P(A ∩ B) / P(B). La condición va abajo: ${f(den)}. Arriba va la parte de lo pedido que cumple la condición: ${f(num)}. Resultado: ${f(num / den)}.»`};
+}};
+
+/* TP 4 · 5 — exponencial */
+DR.expo = {tp: 4, t: 'Exponencial con λ ajustado', d: 'TP 4 ej. 8 a 11 · λ en la unidad de la pregunta, E(Y), P, percentil y falta de memoria', gen() {
+  const ctx = pick([
+    {c: r => `Un delivery recibe en promedio ${r} pedidos por hora (Poisson).`, ev: 'pedidos', y: 'el tiempo en minutos entre dos pedidos', u: 'minutos', conv: r => r / 60, cuenta: r => `${r} / 60`},
+    {c: r => `Un call center recibe en promedio ${r} llamadas por hora (Poisson).`, ev: 'llamadas', y: 'el tiempo en minutos entre dos llamadas', u: 'minutos', conv: r => r / 60, cuenta: r => `${r} / 60`},
+    {c: r => `Una agencia recibe en promedio ${r} consultas por día de 8 horas (Poisson).`, ev: 'consultas', y: 'el tiempo en horas entre dos consultas', u: 'horas', conv: r => r / 8, cuenta: r => `${r} / 8`},
+    {c: r => `En una ruta ocurren en promedio ${r} accidentes por mes de 30 días (Poisson).`, ev: 'accidentes', y: 'el tiempo en días entre dos accidentes', u: 'días', conv: r => r / 30, cuenta: r => `${r} / 30`}]);
+  const r = pick([6, 8, 10, 12, 15, 20, 24]), lam = ctx.conv(r), E = 1 / lam;
+  const tipo = pick(['menos', 'mas', 'entre', 'memoria', 'perc']);
+  const t = Math.max(1, Math.round(E * pick([0.5, 1, 1.5, 2]))), t2 = t + Math.max(1, Math.round(E));
+  let pq, sym, malas, ans, sol;
+  if (tipo === 'menos') { pq = `que el próximo evento ocurra antes de ${t} ${ctx.u}`; sym = `P(Y < ${t})`; malas = [`P(Y > ${t})`, `P(X = ${t})`]; ans = 1 - Math.exp(-lam * t); sol = `1 − e^(−${f(lam)}·${t}) = ${f(ans)}`; }
+  else if (tipo === 'mas') { pq = `que pasen más de ${t} ${ctx.u} sin ${ctx.ev}`; sym = `P(Y > ${t})`; malas = [`P(Y < ${t})`, `1 − P(Y > ${t})`]; ans = Math.exp(-lam * t); sol = `e^(−${f(lam)}·${t}) = ${f(ans)}`; }
+  else if (tipo === 'entre') { pq = `que el próximo tarde entre ${t} y ${t2} ${ctx.u}`; sym = `P(${t} < Y < ${t2})`; malas = [`P(Y < ${t2})`, `P(Y > ${t})`]; ans = Math.exp(-lam * t) - Math.exp(-lam * t2); sol = `e^(−${f(lam)}·${t}) − e^(−${f(lam)}·${t2}) = ${f(Math.exp(-lam * t))} − ${f(Math.exp(-lam * t2))} = ${f(ans)}`; }
+  else if (tipo === 'memoria') { pq = `que, si ya pasaron ${t} ${ctx.u} sin ${ctx.ev}, el próximo llegue en los ${t2 - t} ${ctx.u} siguientes`; sym = `P(Y < ${t2 - t})  (falta de memoria)`; malas = [`P(Y < ${t2})`, `P(${t} < Y < ${t2})`]; ans = 1 - Math.exp(-lam * (t2 - t)); sol = `P(Y < ${t2} / Y > ${t}) = P(Y < ${t2 - t}) = 1 − e^(−${f(lam)}·${t2 - t}) = ${f(ans)}`; }
+  else { const p = pick([0.25, 0.5, 0.75, 0.9]); pq = `el valor por debajo del cual está el tiempo el ${f(100 * p, 0)} % de las veces`; sym = `1 − e^(−λy) = ${f(p, 2)}`; malas = [`e^(−λy) = ${f(p, 2)}`, `λy = ${f(p, 2)}`]; ans = -Math.log(1 - p) / lam; sol = `y = −ln(1 − ${f(p, 2)}) / ${f(lam)} = ${f(ans, 4)} ${ctx.u}`; }
+  return {
+    enun: `${ctx.c(r)} Sea Y = ${ctx.y}. Hallá ${tipo === 'perc' ? pq : 'la probabilidad de ' + pq}.`,
+    pasos: [
+      {q: '¿Qué distribución sigue Y?', ops: [`Exponencial`, `Poisson`, `Normal`], ok: 0, sol: 'Exponencial: mide el TIEMPO entre eventos que siguen una Poisson.'},
+      {q: `λ en la unidad de Y (por ${ctx.u.replace(/s$/, '').replace('día', 'día')}):`, ins: [['λ', lam, Math.max(0.0005, lam * 0.004)]], sol: `λ = ${ctx.cuenta(r)} = ${f(lam)} ${ctx.ev} por ${ctx.u.replace(/s$/, '')}`, pista: 'Pasá la tasa a la unidad en que se mide el tiempo.'},
+      {q: `E(Y) = tiempo medio entre ${ctx.ev}:`, ins: [['E(Y)', E, Math.max(0.01, E * 0.004)]], sol: `E(Y) = 1/λ = ${f(E, 2)} ${ctx.u}  (y el desvío también es 1/λ)`},
+      {q: 'Planteo:', ops: mezclar([sym, ...malas]), okv: sym, sol: sym, pista: 'P(Y < t) = 1 − e^(−λt); P(Y > t) = e^(−λt). Sin memoria: lo que ya pasó no cuenta.'},
+      {q: tipo === 'perc' ? 'Resultado (el tiempo):' : 'Resultado:', ins: [[tipo === 'perc' ? 'y' : 'P', ans, tipo === 'perc' ? Math.max(0.01, ans * 0.005) : 0.002]], sol}],
+    modelo: `«Y = ${ctx.y}. Como los ${ctx.ev} son Poisson, Y es exponencial con λ = ${f(lam)} por ${ctx.u.replace(/s$/, '')}; el tiempo medio es 1/λ = ${f(E, 2)} ${ctx.u}. ${tipo === 'memoria' ? 'Por la falta de memoria, lo que ya se esperó no cuenta. ' : ''}Resultado: ${tipo === 'perc' ? f(ans, 2) + ' ' + ctx.u : f(ans)}.»`};
+}};
+
+/* TP 4 · 6 — ¿Poisson o exponencial? */
+DR.poiExp = {tp: 4, t: '¿Poisson o exponencial?', d: 'TP 4 ej. 8 a 11 · contar eventos o medir el tiempo entre ellos', gen() {
+  const B = [
+    ['N° de pedidos que llegan en 15 minutos (8 por hora).', 0, 2], ['Tiempo en minutos entre dos pedidos (8 por hora).', 1, 8 / 60],
+    ['N° de llamadas en 2 horas (3 por hora).', 0, 6], ['Tiempo en minutos hasta la primera llamada (3 por hora).', 1, 0.05],
+    ['Tiempo en días entre dos accidentes (12 por mes de 30 días).', 1, 0.4], ['N° de accidentes en una semana (2 por semana).', 0, 2],
+    ['Tiempo en horas entre dos fallas (750 por mes de 30 días).', 1, 750 / 720], ['N° de fallas en un día (750 por mes de 30 días).', 0, 25]];
+  return {
+    enun: 'Para cada variable: ¿Poisson (cuenta) o exponencial (tiempo)? Y su λ en la unidad de la variable.',
+    pasos: mezclar(B).slice(0, 4).flatMap(([t, m, lam]) => [
+      {q: t, ops: ['Poisson', 'Exponencial'], ok: m, sol: m ? 'Exponencial: mide un TIEMPO entre eventos.' : 'Poisson: CUENTA eventos en un intervalo.'},
+      {q: 'λ en la unidad de esa variable:', ins: [['λ', lam, Math.max(0.0005, lam * 0.005)]], sol: `λ = ${f(lam, 4)}`}]),
+    modelo: '«Si la variable es «número de…», cuenta: Poisson con λ = media del intervalo. Si es «tiempo hasta / entre…», mide: exponencial con λ = eventos por unidad de tiempo, y su media es 1/λ.»'};
+}};
+
+/* ═══════════════════════ INTERFAZ ═══════════════════════ */
+const ORDEN = {2: ['tabla', 'denom', 'arbol', 'indep', 'frases'], 3: ['empirica', 'props', 'binom', 'poisson', 'cual', 'combo'],
+               4: ['normP', 'normX', 'normZ', 'normCond', 'expo', 'poiExp']};
+const COL = {2: 'var(--u2)', 3: 'var(--u3)', 4: '#F97316'};
+const NOMBRE = {2: 'Probabilidad', 3: 'Binomial y Poisson', 4: 'Normal y exponencial'};
+let PRG = {};
+try { PRG = JSON.parse(localStorage.getItem('entrenador_est_tp23') || '{}'); } catch (e) { PRG = {}; }
+const guardar = () => { try { localStorage.setItem('entrenador_est_tp23', JSON.stringify(PRG)); } catch (e) {} };
+
+function inicio() {
+  $('#app').innerHTML = `<h1>Mecanizá los <mark>TP 2, 3 y 4</mark></h1>
+    <p class="sub">Cada ejercitador genera un ejercicio nuevo cada vez. Hacelo en papel, cargá los resultados paso a paso y, al final, explicalo con tus palabras antes de mirar la explicación modelo. Repetí hasta que te salga sin pistas.</p>
+    ${[2, 3, 4].map(tp => `<div class="grupo"><span style="background:${COL[tp]}"></span>TP ${tp} · ${NOMBRE[tp]}</div>
+      <div class="grid">${ORDEN[tp].map(id => `<button class="tarjeta" data-id="${id}" style="border-left:8px solid ${COL[tp]}">
+        <b>${DR[id].t}</b><small>${DR[id].d}</small><div class="cnt">${PRG[id] ? `✓ ${PRG[id]} resuelto${PRG[id] > 1 ? 's' : ''}` : 'sin hacer'}</div></button>`).join('')}</div>`).join('')}`;
+  document.querySelectorAll('.tarjeta').forEach(b => b.onclick = () => abrir(b.dataset.id));
+  scrollTo(0, 0);
+}
+
+function abrir(id) {
+  const D = DR[id], ej = D.gen();
+  ej.pasos.forEach(p => { if (p.okv !== undefined) p.ok = p.ops.indexOf(p.okv); });
+  let actual = 0, ayudas = 0;
+  $('#app').innerHTML = `<div class="top"><button class="btn chico" id="volver">← Ejercitadores</button>
+      <span class="chip" style="background:${COL[D.tp]}">TP ${D.tp}</span><b>${D.t}</b><span class="racha">${PRG[id] ? '✓ ' + PRG[id] : ''}</span></div>
+    <div class="card enun" style="--acento:${COL[D.tp]}"><div class="kick">El ejercicio</div>${ej.enun}</div>
+    <div id="pasos"></div>
+    <div class="card expl" id="expl" style="display:none"><div class="kick">Decilo vos</div>
+      <p style="margin:0 0 8px">Explicá el resultado como lo escribirías en el parcial: qué es la variable o el evento, qué modelo o regla usaste y qué significa el número.</p>
+      <textarea id="mio" placeholder="Escribí tu explicación…"></textarea>
+      <div class="acc"><button class="btn" id="vermod">Comparar con la explicación modelo</button></div>
+      <div class="modelo" id="mod"><b>Explicación modelo:</b><br>${ej.modelo}</div></div>
+    <div class="acc"><button class="btn prim" id="otro">Otro ejercicio ↻</button><button class="btn" id="volver2">Volver</button></div>`;
+  $('#volver').onclick = $('#volver2').onclick = inicio;
+  $('#otro').onclick = () => abrir(id);
+  $('#vermod').onclick = () => $('#mod').classList.add('on');
+  const P = $('#pasos');
+  ej.pasos.forEach((p, k) => {
+    const c = document.createElement('div');
+    c.className = 'card paso' + (k ? ' bloq' : '');
+    let cuerpo = '';
+    if (p.tabla) cuerpo = `<table class="t"><tr>${p.tabla.cols.map(x => `<th>${x}</th>`).join('')}</tr>${p.tabla.filas.map(r => `<tr>${r.map((x, j) =>
+      typeof x === 'object' ? `<td><input class="v" data-a="${x.a}" inputmode="decimal"></td>` : j ? `<td>${x}</td>` : `<th>${x}</th>`).join('')}</tr>`).join('')}</table>`;
+    else if (p.ins) cuerpo = `<div class="ins">${p.ins.map(([l, a, t]) => `<label>${l}<input class="v" data-a="${a}" data-t="${t ?? ''}" inputmode="decimal"></label>`).join('')}</div>`;
+    else cuerpo = `<div class="ops">${p.ops.map((o, j) => `<button class="op" data-j="${j}">${o}</button>`).join('')}</div>`;
+    c.innerHTML = `<div class="n">${k + 1}</div><div class="q">${p.q}</div>${cuerpo}
+      ${p.ops ? '' : '<div class="acc"><button class="btn chico prim comp">Comprobar</button><button class="btn chico ver">Ver solución</button></div>'}
+      <div class="fb"></div><div class="sol"><pre>${p.sol}</pre></div>`;
+    P.appendChild(c);
+    const fb = c.querySelector('.fb'), sol = c.querySelector('.sol');
+    const listo = (sinAyuda) => {
+      if (c.classList.contains('ok')) return;
+      c.classList.add('ok'); sol.classList.add('on'); if (!sinAyuda) ayudas++;
+      const sig = P.children[k + 1];
+      if (sig) { sig.classList.remove('bloq'); const i = sig.querySelector('input'); if (i) i.focus(); }
+      else {
+        $('#expl').style.display = 'block';
+        if (ayudas === 0) { PRG[id] = (PRG[id] || 0) + 1; guardar(); }
+        fb.className = 'fb on'; fb.innerHTML = ayudas ? `Terminado con ${ayudas} ayuda${ayudas > 1 ? 's' : ''}: hacé otro hasta que salga limpio.` : '<b>¡Limpio, sin ayudas!</b> Ahora explicalo abajo.';
+      }
+    };
+    if (p.ops) {
+      c.querySelectorAll('.op').forEach(b => b.onclick = () => {
+        if (c.classList.contains('ok')) return;
+        if (+b.dataset.j === p.ok) { b.classList.add('bien'); fb.className = 'fb on'; fb.innerHTML = '✓ Correcto.'; listo(!c.dataset.fallo); }
+        else { b.classList.add('mal'); c.dataset.fallo = 1; fb.className = 'fb on pista'; fb.innerHTML = '✗ No. ' + (p.pista || 'Pensá qué dice exactamente el enunciado.'); }
+      });
+    } else {
+      const ins = [...c.querySelectorAll('input')];
+      const comprobar = () => {
+        let todo = true;
+        ins.forEach(i => {
+          const u = leer(i.value), a = +i.dataset.a, t = i.dataset.t ? +i.dataset.t : (Number.isInteger(a) && a > 1 ? 0.5 : undefined);
+          const ok = !isNaN(u) && cerca(u, a, t);
+          i.classList.toggle('bien', ok); i.classList.toggle('mal', !ok); if (!ok) todo = false;
+        });
+        if (todo) { fb.className = 'fb on'; fb.innerHTML = '✓ Correcto.'; listo(!c.dataset.fallo); }
+        else { c.dataset.fallo = 1; fb.className = 'fb on pista'; fb.innerHTML = '✗ Revisá lo marcado en rojo. ' + (p.pista || ''); }
+      };
+      c.querySelector('.comp').onclick = comprobar;
+      ins.forEach(i => i.addEventListener('keydown', ev => { if (ev.key === 'Enter') comprobar(); }));
+      c.querySelector('.ver').onclick = () => { ins.forEach(i => { i.value = f(+i.dataset.a, Number.isInteger(+i.dataset.a) ? 0 : 4); i.classList.add('bien'); }); listo(false); };
+    }
+  });
+  scrollTo(0, 0);
+}
+inicio();
+</script></body></html>

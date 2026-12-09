@@ -1,0 +1,48 @@
+/* lo escribe armar.py desde materias/_sistema/app/_ilustraciones.py: no editar a mano */
+.ilus{display:block;width:100%;height:auto;overflow:visible;color:#fff}
+.ilus .il-l{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.ilus .il-fina{stroke-width:2;opacity:.6}
+.ilus .il-f{fill:currentColor;opacity:.2}
+.ilus .il-a{fill:#FFD43B}
+.ilus .il-txt{font:800 10px/1 var(--display,system-ui);letter-spacing:.14em;fill:currentColor;opacity:.9}
+.ilus .il-por{font:800 19px/1 var(--display,system-ui);fill:#14110A}
+.ilus .il-dibuja{stroke-dasharray:1;stroke-dashoffset:1;animation:il-dibuja 1.5s cubic-bezier(.6,.1,.2,1) .25s forwards}
+.ilus .il-d2{animation-delay:.6s}
+@keyframes il-dibuja{to{stroke-dashoffset:0}}
+.ilus .il-barra{transform-box:fill-box;transform-origin:50% 100%;
+  animation:il-crece .9s cubic-bezier(.2,.9,.25,1.2) calc(.25s + var(--i)*.08s) both,
+            il-respira 3.6s ease-in-out calc(1.4s + var(--i)*.22s) infinite alternate}
+@keyframes il-crece{from{transform:scaleY(0)}}
+@keyframes il-respira{to{transform:scaleY(.86)}}
+.il-campana .il-cola{opacity:.9;animation:il-late 2.8s ease-in-out infinite}
+@keyframes il-late{50%{opacity:.35}}
+.il-campana .il-viaja{offset-rotate:0deg;animation:il-viaja 5s ease-in-out 1.5s infinite alternate both}
+@keyframes il-viaja{from{offset-distance:8%}to{offset-distance:92%}}
+.il-cuentat .il-renglon{fill:currentColor;transform-box:fill-box;transform-origin:0 50%;
+  animation:il-asienta 7s cubic-bezier(.3,.8,.3,1) calc(.4s + var(--i)*.45s) infinite both}
+@keyframes il-asienta{0%{transform:scaleX(0);opacity:0}9%{transform:scaleX(1);opacity:.95}
+  78%{transform:scaleX(1);opacity:.95}90%,100%{transform:scaleX(1);opacity:0}}
+.il-cuentat .il-balancea{transform-box:fill-box;transform-origin:center;animation:il-pulso 7s ease-in-out 3.1s infinite both}
+@keyframes il-pulso{0%,4%{transform:scale(0)}10%{transform:scale(1.25)}14%,62%{transform:scale(1)}72%,100%{transform:scale(0)}}
+.il-cruz .il-demanda{animation:il-corre 6s ease-in-out 2s infinite}
+.il-cruz .il-equilibrio{animation:il-sigue 6s ease-in-out 2s infinite}
+@keyframes il-corre{0%,15%,100%{transform:none}45%,70%{transform:translateX(30px)}}
+@keyframes il-sigue{0%,15%,100%{transform:none}45%,70%{transform:translate(15px,-9px)}}
+.ilus .il-onda{transform-box:fill-box;transform-origin:center;animation:il-onda 2.2s ease-out infinite}
+@keyframes il-onda{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.il-interes .il-gira{transform-box:fill-box;transform-origin:center;animation:il-bambolea 4s ease-in-out infinite}
+@keyframes il-bambolea{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-3px)}}
+.il-interes .il-brillo{transform-box:fill-box;transform-origin:center;animation:il-onda 1.8s ease-out 1.6s infinite}
+.il-triple .il-gira-lento{transform-origin:120px 80px;animation:il-gira 40s linear infinite}
+.il-triple .il-satelites{transform-origin:120px 79px;animation:il-gira 18s linear infinite reverse}
+.il-triple .il-orbita{transform-origin:120px 79px;animation:il-gira 60s linear infinite}
+.il-triple .il-c1,.il-triple .il-c2,.il-triple .il-c3{transform-box:fill-box;transform-origin:center;
+  animation:il-late-c 4.5s ease-in-out infinite}
+.il-triple .il-c2{animation-delay:1.5s}.il-triple .il-c3{animation-delay:3s}
+@keyframes il-gira{to{transform:rotate(360deg)}}
+@keyframes il-late-c{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){
+  .ilus *{animation:none!important}
+  .ilus .il-dibuja{stroke-dashoffset:0}
+  .il-campana .il-viaja{offset-distance:72%}
+}

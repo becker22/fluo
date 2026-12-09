@@ -1,0 +1,23 @@
+{
+  "name": "Flúo · tu escritorio de la facultad",
+  "short_name": "Flúo",
+  "description": "Agenda, horarios, foco con música, materias y presentaciones para estudiar con ganas.",
+  "lang": "es-AR",
+  "start_url": "./#/hoy",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#EDF0F3",
+  "theme_color": "#1A1833",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icono.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Foco", "short_name": "Foco", "url": "./#/foco", "icons": [{ "src": "icons/icono-192.png", "sizes": "192x192" }] },
+    { "name": "Agenda", "short_name": "Agenda", "url": "./#/agenda", "icons": [{ "src": "icons/icono-192.png", "sizes": "192x192" }] }
+  ]
+}
