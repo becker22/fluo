@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "09/12/2026 15:00",
+ "generado": "09/12/2026 16:55",
  "materias": [
   {
    "id": "sic",
@@ -359,6 +359,14 @@ export const CATALOGO = {
      "nota": "Las hojas originales",
      "url": "materias/sic/sic-2p-parciales.pdf",
      "kb": 3515
+    },
+    {
+     "grupo": "estudiar",
+     "tipo": "app",
+     "titulo": "Entrenador del 1er parcial",
+     "nota": "Diagnóstico por tema, ejercicios de parciales paso a paso, ¿por qué? y simulacro",
+     "url": "materias/sic/sic-entrenador-1p.html",
+     "kb": 331
     },
     {
      "grupo": "1p",
