@@ -142,7 +142,7 @@ function inicio() {
   <h1>Entrenador</h1><div class="t2"><span>Microeconomía · 1er y 2do parcial</span></div>
   <p class="baj">${BANCO.length} preguntas para <b>entender</b> los dos parciales: qué condición se iguala y por qué, en qué curva se lee cada cosa, las trampas que se repiten y los ejercicios de examen paso a paso. Salen de los parciales, el final de agosto 2024, las RTP y la teoría de cátedra.</p>
   <div class="caja diag"><h3>¿qué me cuesta más? · diagnóstico (25-30 min)</h3>
-    <p style="margin:0">${TEMAS.length * 2} preguntas, 2 de cada uno de los ${TEMAS.length} temas, sin corrección hasta el final. Al terminar te ordena los temas <b>del más flojo al más firme</b> y te deja practicar cada uno.</p>
+    <p style="margin:0">${TEMAS.length * 2} preguntas, 2 de cada uno de los ${TEMAS.length} temas, te corrige <b>cada una apenas respondés</b>, con la respuesta correcta y el porqué. Al terminar te ordena los temas <b>del más flojo al más firme</b> y te deja practicar cada uno.</p>
     <div class="acc"><button class="btn prim" id="diag">Hacer el diagnóstico</button></div>
     <div class="mapa">${mapa}</div></div>
   <div class="caja"><h3>1 · leé primero (15 min)</h3><p style="margin:0">Dónde están los puntos, la idea que ordena la materia, los moldes de ejercicio, los gráficos y las trampas.</p>
@@ -182,7 +182,7 @@ function practicarTema(id) { EST.tema = id; EST.mods = [...MODS]; EST.tipos = 't
   empezar(mezclar(BANCO.filter(q => q.tema === id)), 'practica'); }
 function diagnostico() {
   let qs = []; for (const [id] of TEMAS) qs = qs.concat(mezclar(BANCO.filter(q => q.tema === id && q.t !== 'por')).slice(0, 2));
-  empezar(mezclar(qs), 'simulacro'); S.diag = true; S.fin = Date.now() + 30 * 60 * 1000; tic();
+  empezar(mezclar(qs), 'practica'); S.diag = true;   // corrige al responder; al final arma el mapa de temas
 }
 
 function guia() {
@@ -281,7 +281,8 @@ function corregir(q, r) {
   registrar(q, bien);
   pintar(q, r);
   const res = bien ? '¡Bien!' : (p > 0 ? 'Casi: ' + Math.round(p * 100) + '%' : 'No');
-  const correcta = q.t === 'vf' ? `Es <b>${q.ok ? 'verdadera' : 'falsa'}</b>. ` : '';
+  const correcta = q.t === 'vf' ? `Es <b>${q.ok ? 'verdadera' : 'falsa'}</b>. ` : q.t === 'una' ? `Correcta: <b>${q.ops[q.ok]}</b>.<br>`
+    : q.t === 'varias' ? `Correctas: <b>${q.ok.map(k => q.ops[k]).join(' · ')}</b>.<br>` : '';
   $('#fb').innerHTML = `<div class="fb ${bien ? '' : 'mal'}"><div class="res">${res}</div><div>${correcta}${q.e || ''}</div>${q.f ? `<div class="fte">— ${q.f}</div>` : ''}</div>`;
   const comp = $('#comp'); if (comp) comp.style.display = 'none';
   $('#sig').style.display = '';

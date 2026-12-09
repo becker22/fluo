@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "09/12/2026 17:04",
+ "generado": "09/12/2026 17:11",
  "materias": [
   {
    "id": "sic",
