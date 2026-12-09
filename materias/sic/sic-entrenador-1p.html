@@ -254,6 +254,7 @@ function mostrar() {
   <div class="ayuda">pregunta ${S.i + 1} de ${tot}${S.modo === 'simulacro' ? ' · simulacro' : ''}</div><div class="prog"><i style="width:${100 * S.i / tot}%"></i></div>
   <div class="pq"><div class="enun">${q.q}</div><div id="cuerpo">${cuerpo}</div>
     <div class="acc">${necesitaBoton ? `<button class="btn prim" id="comp">${q.t === 'por' ? 'Ver la respuesta' : 'Comprobar'}</button>` : ''}
+      ${S.modo === 'practica' && q.t !== 'por' ? '<button class="btn" id="ver">Ver la respuesta</button>' : ''}
       <button class="btn" id="sig" ${S.modo === 'practica' ? 'style="display:none"' : ''}>${S.i + 1 < tot ? 'Siguiente →' : 'Terminar'}</button></div>
     <div id="fb"></div></div>`;
   if (S.modo === 'simulacro') tic();
@@ -282,6 +283,8 @@ function mostrar() {
     else { const r = {}; document.querySelectorAll('#cuerpo select').forEach(x => { if (x.value !== '') r[x.dataset.i] = +x.value; }); corregir(q, r); }
   };
   if (comp && S.modo === 'simulacro') comp.style.display = 'none';
+  const ver = $('#ver');
+  if (ver) ver.onclick = () => corregir(q, q.t === 'varias' ? [] : (q.t === 'caso' || q.t === 'clasif') ? {} : null);
   $('#sig').onclick = siguiente;
 }
 
@@ -310,11 +313,13 @@ function corregir(q, r) {
   const p = puntaje(q, r), bien = p === 1;
   registrar(q, bien);
   pintar(q, r);
-  const res = bien ? '¡Bien!' : (p > 0 ? 'Casi: ' + Math.round(p * 100) + '%' : 'No');
+  const vacio = r === null || r === undefined || (Array.isArray(r) ? !r.length : typeof r === 'object' && !Object.keys(r).length);
+  const res = vacio ? 'La respuesta' : bien ? '¡Bien!' : (p > 0 ? 'Casi: ' + Math.round(p * 100) + '%' : 'No');
   const correcta = q.t === 'vf' ? `Es <b>${q.ok ? 'verdadera' : 'falsa'}</b>. ` : q.t === 'una' ? `Correcta: <b>${q.ops[q.ok]}</b>.<br>`
     : q.t === 'varias' ? `Correctas: <b>${q.ok.map(k => q.ops[k]).join(' · ')}</b>.<br>` : '';
   $('#fb').innerHTML = `<div class="fb ${bien ? '' : 'mal'}"><div class="res">${res}</div><div>${correcta}${q.e || ''}</div>${q.f ? `<div class="fte">— ${q.f}</div>` : ''}</div>`;
   const comp = $('#comp'); if (comp) comp.style.display = 'none';
+  const ver = $('#ver'); if (ver) ver.style.display = 'none';
   $('#sig').style.display = '';
   document.querySelectorAll('#cuerpo .op, #cuerpo select').forEach(o => o.disabled = true);
 }
