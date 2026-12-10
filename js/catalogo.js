@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "10/12/2026 00:14",
+ "generado": "10/12/2026 01:27",
  "materias": [
   {
    "id": "sic",
@@ -1130,6 +1130,14 @@ export const CATALOGO = {
      "kb": 1878
     },
     {
+     "grupo": "final",
+     "tipo": "app",
+     "titulo": "Entrenador del final libre",
+     "nota": "Los 10 módulos: diagnóstico por tema, todas las respuestas con el porqué y la fuente, ¿por qué? para el oral y simulacro",
+     "url": "materias/ers/ers-entrenador-final.html",
+     "kb": 545
+    },
+    {
      "grupo": "2p",
      "tipo": "app",
      "titulo": "Entrenador del 2do parcial",
@@ -1165,18 +1173,23 @@ export const CATALOGO = {
    "notebook": "https://notebook.google.com/notebook/bcd34fba-ffaf-47bc-82f0-7c763e200d32",
    "grupos": [
     [
+     "final",
+     "Final libre · miércoles 16/12",
+     "Los 10 módulos: diagnóstico, todas las respuestas con su fuente, oral y plan día por día"
+    ],
+    [
      "estudiar",
      "Para estudiar",
-     "Lo que se abre primero"
+     "La teoría de los 10 módulos"
     ],
     [
      "1p",
-     "Primer parcial · lo que viene",
+     "Primer parcial · módulos I a V",
      "El kit para imprimir: resumen, práctica, simulacros y soluciones"
     ],
     [
      "2p",
-     "Segundo parcial · aprobado",
+     "Segundo parcial · módulos VI a X",
      "Lo que usaste, por si querés repasar"
     ],
     [
