@@ -1,5 +1,5 @@
 /* Flúo sin internet: la cáscara se guarda al instalar; el resto (PDF, apps, presentaciones) se guarda la primera vez que lo abrís. */
-const VERSION = 'fluo-202612091718';
+const VERSION = 'fluo-202612100014';
 const CASCARA = [
   './', 'index.html', 'manifest.webmanifest', 'css/fuentes.css', 'css/fluo.css', 'css/ilus.css', 'icons/fluo-icons.svg', 'icons/icono.svg', 'icons/icono-192.png',
   'js/app.js', 'js/util.js', 'js/store.js', 'js/catalogo.js', 'js/campus.js', 'js/mascota.js', 'js/temas.js', 'js/cursada.js', 'js/reloj.js', 'js/sonido.js', 'js/dxf.js',
