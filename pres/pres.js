@@ -19,12 +19,14 @@ const FRASE_CIERRE = ['Uno menos.', 'Lo que entendiste hoy ya no se va.', 'Pausa
 const MOD = () => (P && P.textos && P.textos.modulo) || 'Módulo', DELMOD = () => (P && P.textos && P.textos.delModulo) || 'del módulo';
 let P, escenas = [], todas = [], i = 0, modo = 'completa', auto = null, grabador = null, tl = null;
 
+const fraseFinal = () => P.resueltos ? 'Todos los TP, resueltos. Ahora hacelos sin mirar.' : FRASE_CIERRE.at(-1);
+
 /* ══════════ componer ══════════ */
 function componer(datos) {
   const out = [];
   const deck = { color: datos.color };
   out.push({ tipo: 'portada', t: 'Portada', modos: ['completa', 'repaso', 'practica', 'vision'] });
-  out.push({ tipo: 'mapa', t: 'El mapa del parcial', modos: ['completa', 'repaso', 'vision'] });
+  out.push({ tipo: 'mapa', t: P.resueltos ? 'El mapa de los TP' : 'El mapa del parcial', modos: ['completa', 'repaso', 'vision'] });
   datos.modulos.forEach((m, k) => {
     const base = { mod: m, c: m.c };
     out.push({ ...base, tipo: 'modulo', t: `${MOD()} ${m.r} · ${m.t}`, frase: FRASE_PORTADA[k % FRASE_PORTADA.length], modos: ['completa', 'repaso', 'practica', 'vision'] });
@@ -45,7 +47,9 @@ function componer(datos) {
       else if (k2 === 'tabla') out.push({ ...base, tipo: 'tabla', t: b[1].map(texto).join(' · '), cab: b[1], filas: b[2], nota: b[3] || '', tema, fuente, modos: ['completa', 'repaso'] });
       else if (k2 === 'pasos') out.push({ ...base, tipo: 'pasos', t: b[1], pasos: b[2], tema, fuente, modos: ['completa', 'repaso'] });
       else if (k2 === 'dato') out.push({ ...base, tipo: 'dato', t: 'Un dato', html: b[1], tema, fuente, modos: ['completa', 'vision'] });
-      else if (k2 === 'ojo') out.push({ ...base, tipo: 'ojo', t: 'Ojo en el parcial', html: b[1], tema, fuente, modos: ['completa', 'repaso'] });
+      else if (k2 === 'ojo') out.push({ ...base, tipo: 'ojo', t: 'Ojo en el parcial', html: b[1], tit: b[2] || '', tema, fuente, modos: ['completa', 'repaso'] });
+      else if (k2 === 'ej') out.push({ ...base, tipo: 'ejercicio', t: b[1], enun: b[2], pasos: b[3], res: b[4] || '', fig: b[5] || '', ap: b[6] || '', tema, fuente, modos: ['completa', 'practica'] });
+      else if (k2 === 'hoja') out.push({ ...base, tipo: 'hoja', t: b[1], html: b[2], tema, fuente, modos: ['completa', 'practica'] });
       else if (k2 === 'viz' && typeof VIZ !== 'undefined' && VIZ[b[1]]) out.push({ ...base, tipo: 'demo', t: 'Probalo', viz: b[1], tema, modos: ['completa'] });
     }
     volcar();
@@ -53,16 +57,16 @@ function componer(datos) {
     const qs = m.preguntas.map((q, j) => ({ ...q, j }));
     const elegidas = new Set([...qs.filter(q => 'vf' in q).slice(0, 2), ...qs.filter(q => q.ops).slice(0, 2)].map(q => q.j));
     qs.forEach(q => out.push({ ...base, tipo: 'quiz', t: `Pregunta ${(q.q.match(/^(\d+)\)/) || [])[1] || q.j + 1} · ${q.examen}`, q, modos: elegidas.has(q.j) ? ['completa', 'practica'] : ['practica'] }));
-    out.push({ ...base, tipo: 'repaso', t: `Repaso ${DELMOD()} ${m.r}`, modos: ['completa', 'repaso', 'vision'] });
-    out.push({ ...base, tipo: 'cierre', t: `${MOD()} ${m.r}, ${(P.textos && P.textos.listo) || 'listo'}`, frase: FRASE_CIERRE[k % FRASE_CIERRE.length], ultimo: k === datos.modulos.length - 1, modos: ['completa', 'repaso', 'practica'] });
+    if (!P.resueltos || definiciones(m).length + m.bloques.filter(b => b[0] === 'ojo').length) out.push({ ...base, tipo: 'repaso', t: `Repaso ${DELMOD()} ${m.r}`, modos: ['completa', 'repaso', 'vision'] });
+    out.push({ ...base, tipo: 'cierre', t: `${MOD()} ${m.r}, ${(P.textos && P.textos.listo) || 'listo'}`, frase: k === datos.modulos.length - 1 ? fraseFinal() : FRASE_CIERRE[k % (FRASE_CIERRE.length - 1)], ultimo: k === datos.modulos.length - 1, modos: ['completa', 'repaso', 'practica'] });
   });
-  out.push({ tipo: 'vision', t: 'Todo el parcial en una pantalla', modos: ['completa', 'repaso', 'vision'] });
+  if (!P.resueltos || datos.modulos.some(m => definiciones(m).length)) out.push({ tipo: 'vision', t: P.resueltos ? 'Las claves de todos los TP' : 'Todo el parcial en una pantalla', modos: ['completa', 'repaso', 'vision'] });
   return out.map(e => ({ ...e, c: e.c || deck.color }));
 }
 
 /* ══════════ pintar cada tipo ══════════ */
 const kicker = e => e.mod ? `<div class="kicker a"><i></i>${MOD()} ${e.mod.r} · ${e.tema || e.mod.t}</div>` : '';
-const fuente = e => e.mod ? `<p class="fuente">${P.corto} · ${MOD().toLowerCase()} ${e.mod.r} · ${(P.textos && P.textos.fuenteTeoria) || 'teoría de las fichas y clases de la cátedra'}</p>` : '';
+const fuente = e => e.mod ? `<p class="fuente">${P.corto} · ${MOD() === "TP" ? "TP" : MOD().toLowerCase()} ${e.mod.r} · ${(P.textos && P.textos.fuenteTeoria) || 'teoría de las fichas y clases de la cátedra'}</p>` : '';
 /* las cajas de la teoría no son todas definiciones: el título dice qué son */
 function rotulo(caja) {
   const [, color, tit] = caja, x = tit.toLowerCase();
@@ -74,6 +78,7 @@ function rotulo(caja) {
 }
 const esConcepto = b => ['Concepto', 'Clave'].includes(rotulo(b));
 const definiciones = m => m.bloques.filter(b => b[0] === 'caja' && esConcepto(b));
+const cuenta = m => P.resueltos ? m.bloques.filter(b => b[0] === 'ej' || b[0] === 'hoja').length + m.preguntas.length : m.preguntas.length;
 const enunciado = q => q.q.replace(/^\d+\)\s*/, '');
 
 const PINTA = {
@@ -86,12 +91,12 @@ const PINTA = {
     ${fluo('hola', { color: P.color, accesorio: P.estilo })}</section>`,
 
   mapa: () => {
-    const tot = P.modulos.reduce((a, m) => a + m.preguntas.length, 0), T = textos();
+    const tot = P.modulos.reduce((a, m) => a + cuenta(m), 0), T = textos();
     return `<section class="escena e-mapa"><div><div class="kicker a"><i></i>Antes de empezar</div>
       <h2 class="titulo split">${T.mapaTitulo}</h2>
       <p class="a" style="margin-top:2cqmin;max-width:40ch">${T.mapaTexto.replace('{n}', tot)}</p>
       <svg class="grafico a" id="grafico" viewBox="0 0 600 340" role="img" aria-label="${T.mapaAria}"></svg></div>
-      <div class="postits">${P.modulos.map(m => `<div class="postit a" style="--c:${m.c}"><b>${m.r}</b>${m.t}</div>`).join('')}</div>
+      <div class="postits${P.modulos.length > 9 ? ' muchos' : ''}">${P.modulos.map(m => `<div class="postit a" style="--c:${m.c}"><b>${m.r}</b>${m.t}</div>`).join('')}</div>
       <p class="fuente">${P.fuente}</p></section>`;
   },
 
@@ -124,7 +129,16 @@ const PINTA = {
       <strong>${m ? m[0].replace(/\s/g, '') : ico('lightbulb')}</strong></div><p class="texto a">${e.html}</p>${STK('idea')}${fuente(e)}</section>`;
   },
 
-  ojo: e => `<section class="escena e-ojo"><div>${kicker(e)}<h2 class="split">Ojo en el parcial</h2><p class="texto a">${e.html}</p></div>
+  /* una práctica resuelta: el enunciado queda fijo y los pasos salen de a uno (→ destapa el siguiente; recién después pasa de escena) */
+  ejercicio: e => `<section class="escena e-ejercicio">${kicker(e)}<h2 class="titulo a">${e.t[0].toUpperCase() + e.t.slice(1)}</h2>
+    <div class="ej-cols"><div class="ej-izq a"><p class="ej-rot">Lo que pide</p><div class="ej-enun">${e.enun}</div>${e.ap ? `<p class="ej-ap">${e.ap}</p>` : ''}${e.fig ? `<div class="ej-fig" hidden>${e.fig}</div>` : ''}</div>
+    <div class="ej-der a"><p class="ej-invita">Hacelo primero en tu hoja. Después destapá de a un paso y compará.</p>
+    <ol class="ej-pasos">${e.pasos.map(p => `<li hidden>${p}</li>`).join('')}</ol>${e.res ? `<div class="ej-res" hidden><span>Resultado</span>${e.res}</div>` : ''}</div></div>
+    <div class="acciones-q ej-acc a"><button class="btn-p" data-paso>${ico('eye')}<span>Ver el primer paso</span></button><button class="btn-p sec" data-todo>Ver todo</button><span class="ej-cont" aria-live="polite"></span></div></section>`,
+
+  hoja: e => `<section class="escena e-hoja">${kicker(e)}<h2 class="titulo a">${e.t}</h2><div class="hoja-p a" tabindex="0">${e.html}</div>${fuente(e)}</section>`,
+
+  ojo: e => `<section class="escena e-ojo"><div>${kicker(e)}<h2 class="split">${e.tit ? e.tit[0].toUpperCase() + e.tit.slice(1) : P.resueltos ? 'Ojo con esto' : 'Ojo en el parcial'}</h2><p class="texto a">${e.html}</p></div>
     ${fluo('foco', { color: P.color, accesorio: P.estilo })}${fuente(e)}</section>`,
 
   demo: e => `<section class="escena e-demo">${kicker(e)}<h2 class="titulo split" style="font-size:max(24px,5cqmin)">Probalo vos</h2>
@@ -134,7 +148,7 @@ const PINTA = {
     const q = e.q, vf = 'vf' in q, abierta = !vf && !q.ops;
     const txt = enunciado(q).replace(/\{\{([^|}]+)(?:\|([^}]+))?\}\}/g, (_, a) => `<span class="trampa-x">${a}</span>`);
     const multi = Array.isArray(q.ok);
-    return `<section class="escena e-quiz">${kicker({ ...e, tema: `pregunta ${(q.q.match(/^(\d+)\)/) || [])[1] || ''} del ${q.examen.toLowerCase()}` })}
+    return `<section class="escena e-quiz">${kicker({ ...e, tema: `pregunta ${(q.q.match(/^(\d+)\)/) || [])[1] || ''} del ${/^TP/.test(q.examen) ? q.examen : q.examen.toLowerCase()}` })}
       <p class="enunciado a">${txt}</p>
       ${vf ? `<div class="opciones vf a"><button class="op" data-v="1"><span class="l">V</span>Verdadero</button><button class="op" data-v="0"><span class="l">F</span>Falso</button></div>` : ''}
       ${q.ops ? `<div class="opciones a" data-multi="${multi}">${q.ops.map((o, j) => `<button class="op" data-o="${j}"><span class="l">${'abcdefg'[j]}</span>${o.replace(/^[a-g]\.\s*/, '')}</button>`).join('')}</div>` : ''}
@@ -160,12 +174,12 @@ const PINTA = {
     ${STK('logro')}${fluo('fiesta', { color: P.color, accesorio: P.estilo })}</section>`,
 
   vision: () => {
-    const notas = P.modulos.flatMap(m => definiciones(m).slice(0, 2).map(d => ({ m, d })));
-    const linea = h => { const s = texto(h).split('. ')[0]; return s.length > 96 ? s.slice(0, 94).replace(/\s\S*$/, '') + '…' : s + '.'; };
+    const notas = P.modulos.flatMap(m => definiciones(m).slice(0, P.modulos.length > 8 ? 1 : 2).map(d => ({ m, d })));
+    const linea = h => { const s = texto(h).split('. ')[0]; return s.length > 96 ? s.slice(0, 94).replace(/\s\S*$/, '') + '…' : s.replace(/\.$/, '') + '.'; };
     return `<section class="escena e-vision"><div class="kicker a"><i></i>${P.corto} · ${P.titulo}</div>
-      <h2 class="split">Todo el parcial en una pantalla</h2>
+      <h2 class="split">${P.resueltos ? 'Las claves de todos los TP' : 'Todo el parcial en una pantalla'}</h2>
       <div class="collage">${notas.map(({ m, d }) => `<div class="postit a" style="--c:${m.c}"><b style="font-size:max(14px,2.4cqmin)">${m.r} · ${d[2]}</b>${linea(d[3])}</div>`).join('')}</div>
-      <p class="frase a">${FRASE_CIERRE.at(-1)}</p></section>`;
+      <p class="frase a">${fraseFinal()}</p></section>`;
   },
 };
 
@@ -195,13 +209,13 @@ function graficos(el, e) {
   if (!window.rough) return;
   const g = $('#grafico', el);
   if (g) {
-    const rc = rough.svg(g), ms = P.modulos, max = Math.max(...ms.map(m => m.preguntas.length)), w = 600 / ms.length;
+    const rc = rough.svg(g), ms = P.modulos, max = Math.max(...ms.map(cuenta)), w = 600 / ms.length, pad = Math.min(18, w * 0.2);
     ms.forEach((m, k) => {
-      const h = (m.preguntas.length / max) * 250, x = k * w + 18, y = 290 - h;
-      const r = rc.rectangle(x, y, w - 36, h, { fill: m.c, fillStyle: 'hachure', hachureGap: 7, stroke: '#1A1833', strokeWidth: 2, roughness: 1.4, seed: k + 3 });
+      const h = (cuenta(m) / max) * 250, x = k * w + pad, y = 290 - h;
+      const r = rc.rectangle(x, y, w - 2 * pad, h, { fill: m.c, fillStyle: 'hachure', hachureGap: 7, stroke: '#1A1833', strokeWidth: 2, roughness: 1.4, seed: k + 3 });
       r.classList.add('barra-r'); g.append(r);
-      g.insertAdjacentHTML('beforeend', `<text x="${x + (w - 36) / 2}" y="${y - 10}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="24" fill="#1A1833">${m.preguntas.length}</text>
-        <text x="${x + (w - 36) / 2}" y="320" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="24" fill="#46445F">${m.r}</text>`);
+      g.insertAdjacentHTML('beforeend', `<text x="${x + (w - 2 * pad) / 2}" y="${y - 10}" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="24" fill="#1A1833">${cuenta(m)}</text>
+        <text x="${x + (w - 2 * pad) / 2}" y="320" text-anchor="middle" font-family="Caveat" font-weight="600" font-size="24" fill="#46445F">${m.r}</text>`);
     });
     g.append(rc.line(4, 291, 596, 291, { stroke: '#1A1833', strokeWidth: 2, roughness: 1.2 }));
     if (!REDUCIDO && window.gsap) gsap.from($$('.barra-r', g), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.8, stagger: 0.1, ease: 'back.out(1.4)', delay: 0.6 });
@@ -215,6 +229,34 @@ function graficos(el, e) {
     d.append(arco);
     if (!REDUCIDO && window.gsap) gsap.from(arco, { opacity: 0, rotate: -40, transformOrigin: '50% 50%', duration: 1, delay: 0.5, ease: 'power3.out' });
   }
+}
+
+/* ══════════ los ejercicios: un paso por vez ══════════ */
+const hechos = {};   // escena → cuántos pasos destapados, para no perderlos al volver
+function destapar(todo = false) {
+  const el = $('.e-ejercicio'); if (!el) return false;
+  const ocultos = $$('.ej-pasos > li[hidden], .ej-res[hidden]', el); if (!ocultos.length) return false;
+  const van = todo ? ocultos : [ocultos[0]];
+  van.forEach(x => (x.hidden = false));
+  hechos[modo + i] = $$('.ej-pasos > li, .ej-res', el).length - ocultos.length + van.length;
+  pieEjercicio(el);
+  if (!REDUCIDO && window.gsap) { gsap.from(van, { x: 24, opacity: 0, duration: 0.45, stagger: 0.05, ease: 'power2.out' }); van.forEach(v => gsap.to($$('b', v), { backgroundSize: '100% .5em', duration: 0.45, stagger: 0.12, delay: 0.25 })); }
+  if (!todo) van[0].scrollIntoView({ block: 'nearest', behavior: REDUCIDO ? 'auto' : 'smooth' });
+  return true;
+}
+function pieEjercicio(el) {
+  const tot = $$('.ej-pasos > li', el).length, v = tot - $$('.ej-pasos > li[hidden]', el).length, falta = $$('.ej-pasos > li[hidden], .ej-res[hidden]', el).length;
+  $('.ej-invita', el).hidden = v > 0;
+  $('.ej-cont', el).textContent = v ? `Paso ${v} de ${tot}` : `${tot} ${tot === 1 ? 'paso' : 'pasos'}`;
+  $('[data-paso] span', el).textContent = !falta ? 'Seguir' : !v ? 'Ver el primer paso' : v < tot ? 'Siguiente paso' : 'Ver el resultado';
+  $('[data-todo]', el).hidden = !falta;
+  const fig = $('.ej-fig', el); if (fig) fig.hidden = falta > 0;   // el gráfico es parte de la respuesta
+}
+function ejercicio(el) {
+  const L = $$('.ej-pasos > li, .ej-res', el); L.slice(0, hechos[modo + i] || 0).forEach(x => (x.hidden = false));
+  pieEjercicio(el);
+  $('[data-paso]', el).onclick = () => { if (!destapar()) ir(i + 1); };
+  $('[data-todo]', el).onclick = () => destapar(true);
 }
 
 /* ══════════ las preguntas ══════════ */
@@ -276,6 +318,7 @@ function ir(n, dir = 1) {
   el.style.setProperty('--m', e.mod ? e.mod.c : P.color);
   if (e.tipo === 'demo') try { VIZ[e.viz]($('#demo', el)); } catch (er) { $('#demo', el).textContent = 'Esta demostración no se pudo abrir.'; }
   preguntas(el, e);
+  if (e.tipo === 'ejercicio') ejercicio(el);
   $$('.tarjeta', el).forEach(t => t.onclick = () => t.classList.toggle('vuelta'));
   $('[data-sig]', el)?.addEventListener('click', () => ir(i + 1));
   $('[data-repaso]', el)?.addEventListener('click', () => ir(escenas.findIndex(x => x.tipo === 'repaso' && x.mod === e.mod)));
@@ -287,7 +330,7 @@ function ir(n, dir = 1) {
   try { localStorage.setItem(`pres_${P.id}`, JSON.stringify({ modo, i })); } catch { }
   document.title = `${e.t.replace(/<[^>]+>/g, '')} · ${P.corto} Pro`;
 }
-const sig = () => { if (i < escenas.length - 1) ir(i + 1, 1); else if (auto) parar(); };
+const sig = () => { if (destapar()) return; if (i < escenas.length - 1) ir(i + 1, 1); else if (auto) parar(); };
 const ant = () => ir(i - 1, -1);
 
 /* ── la barra y el índice ── */
@@ -305,9 +348,9 @@ function indice() {
   const porMod = [{ t: 'Comienzo', c: '#FFE14D', es: [] }, ...P.modulos.map(m => ({ t: `${m.r} · ${m.t}`, c: m.c, n: m.n, es: [] })), { t: 'Final', c: '#FFE14D', es: [] }];
   escenas.forEach((e, k) => (e.mod ? porMod.find(g => g.n === e.mod.n) : k < 3 ? porMod[0] : porMod.at(-1)).es.push({ e, k }));
   x.innerHTML = `<div class="panel" role="dialog" aria-label="Índice"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Índice</h2><button class="bt-c" data-cerrar aria-label="Cerrar" style="border:0;background:none;cursor:pointer;font-size:22px">${ico('x')}</button></div>
-    <div class="modos">${[['completa', 'Completa'], ['repaso', 'Repaso rápido'], ['practica', 'Sólo preguntas'], ['vision', 'Vision board']].map(([k, t]) => `<button data-modo="${k}" aria-pressed="${modo === k}">${t}</button>`).join('')}</div>
+    <div class="modos">${[['completa', 'Completa'], ['repaso', 'Repaso rápido'], ['practica', (P.textos && P.textos.modoPractica) || 'Sólo preguntas'], ['vision', 'Vision board']].map(([k, t]) => `<button data-modo="${k}" aria-pressed="${modo === k}">${t}</button>`).join('')}</div>
     ${porMod.filter(g => g.es.length).map(g => `<details ${g.es.some(x2 => x2.k === i) ? 'open' : ''}><summary><i style="--c:${g.c}"></i>${g.t}</summary><ol>${g.es.map(({ e, k }) => `<li><button data-ir="${k}" aria-current="${k === i}">${e.t}</button></li>`).join('')}</ol></details>`).join('')}
-    <div class="acc"><button data-grabar>${ico('record')} Grabar este módulo en video</button><button data-grabar-vision>${ico('video-camera')} Video vision board del parcial</button>
+    <div class="acc"><button data-grabar>${ico('record')} Grabar este módulo en video</button><button data-grabar-vision>${ico('video-camera')} Video con ${P.resueltos ? 'todas las claves' : 'el vision board del parcial'}</button>
     <p>El video se graba desde esta pestaña con música lofi generada en el momento; elegí «esta pestaña» cuando el navegador pregunte. Se baja como .webm.</p></div></div>`;
   x.hidden = false;
   $('[data-cerrar]', x).onclick = () => (x.hidden = true);
@@ -334,8 +377,10 @@ function duracion(e) {
   const base = modo === 'vision' ? 2.2 : 3.2, ritmo = modo === 'vision' ? 26 : 17;
   if (e.tipo === 'quiz') return 9000;
   if (e.tipo === 'demo') return 6000;
+  if (e.tipo === 'ejercicio') return e.pasos.reduce((a, p) => a + pausa(p), 5000) + 4000;
   return Math.min(22000, (base + chars / ritmo) * 1000);
 }
+const pausa = p => Math.min(14000, 1800 + texto(p).length * 45);   // lo que lleva leer un paso
 let hastaAuto = null;
 function reproducir(hasta) {
   if (auto) return parar();
@@ -348,6 +393,10 @@ function reproducir(hasta) {
       if (v) v.click();
       else { const q = e.q; const bt = 'vf' in q ? $(`[data-v="${q.vf ? 1 : 0}"]`) : $(`[data-o="${q.ok}"]`); bt?.click(); }
     }, 5000);
+    if (e.tipo === 'ejercicio') {
+      let t = 5000;
+      [...e.pasos, e.res].forEach(p => { setTimeout(() => auto && escenas[i] === e && destapar(), t); t += pausa(p || ''); });
+    }
     if (e.tipo === 'repaso' && !REDUCIDO) $$('.tarjeta').forEach((tj, k) => setTimeout(() => auto && tj.classList.add('vuelta'), 1400 + k * 700));
     auto = setTimeout(() => {
       if (i >= escenas.length - 1 || (hastaAuto != null && i >= hastaAuto)) { parar(); return; }

@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "15/12/2026 10:15",
+ "generado": "15/12/2026 11:27",
  "materias": [
   {
    "id": "sic",
@@ -264,6 +264,13 @@ export const CATALOGO = {
    ],
    "fuentesNlm": 29,
    "recursos": [
+    {
+     "grupo": "estudiar",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · prácticas resueltas",
+     "nota": "Los TP paso a paso: hacés el ejercicio en tu hoja y después destapás",
+     "url": "presentaciones/sic-practica/"
+    },
     {
      "grupo": "1p",
      "tipo": "pdf",
@@ -610,6 +617,13 @@ export const CATALOGO = {
    ],
    "fuentesNlm": 23,
    "recursos": [
+    {
+     "grupo": "estudiar",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · prácticas resueltas",
+     "nota": "Los TP paso a paso: hacés el ejercicio en tu hoja y después destapás",
+     "url": "presentaciones/micro-practica/"
+    },
     {
      "grupo": "estudiar",
      "tipo": "app",
@@ -1575,6 +1589,13 @@ export const CATALOGO = {
    "recursos": [
     {
      "grupo": "estudiar",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · prácticas resueltas",
+     "nota": "Los TP paso a paso: hacés el ejercicio en tu hoja y después destapás",
+     "url": "presentaciones/estadistica-practica/"
+    },
+    {
+     "grupo": "estudiar",
      "tipo": "app",
      "titulo": "App de estudio",
      "nota": "Teoría en hojas, cuestionario, simulacros y repaso",
@@ -1844,6 +1865,13 @@ export const CATALOGO = {
    ],
    "fuentesNlm": 17,
    "recursos": [
+    {
+     "grupo": "estudiar",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · prácticas resueltas",
+     "nota": "Los TP paso a paso: hacés el ejercicio en tu hoja y después destapás",
+     "url": "presentaciones/finanzas-practica/"
+    },
     {
      "grupo": "estudiar",
      "tipo": "app",
