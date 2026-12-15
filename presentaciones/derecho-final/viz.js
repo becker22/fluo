@@ -112,7 +112,7 @@ const VIZ = {
   const mas = (d,n) => new Date(d.getTime() + n*864e5);
   const pintar = () => {
     const e = D(emi), p = tipo==='diferido' ? D(pago) : e, pr = D(pres);
-    const largo = tipo==='diferido' ? dias(e,p) : 0, venceP = mas(p,30), prescr = new Date(Date.UTC(venceP.getUTCFullYear()+1, venceP.getUTCMonth(), venceP.getUTCDate()));
+    const largo = tipo==='diferido' ? dias(e,p) : 0, venceP = mas(p,30), base = tipo==='diferido' ? pr : venceP, prescr = new Date(Date.UTC(base.getUTCFullYear()+1, base.getUTCMonth(), base.getUTCDate()));
     const malo = tipo==='diferido' && largo > 360, antes = tipo==='diferido' && pr < p, tarde = pr > venceP;
     const W=560, X0=40, X1=520, t0=e.getTime(), t1=Math.max(prescr.getTime(), pr.getTime());
     const x = d => X0 + (d.getTime()-t0)/(t1-t0)*(X1-X0);
@@ -132,11 +132,37 @@ const VIZ = {
       <label class="sl">fecha en que lo presenta <input type="date" id="r" value="${pres}"></label>
       <div class="fb on ${malo||tarde||antes?'mal':'bien'}"><div><span class="t">${malo?'Rechazado: más de 360 días':antes?'Todavía no se puede cobrar':tarde?'Presentado fuera de plazo':'En plazo'}</span>
         ${tipo==='diferido'?`Entre emisión y pago hay <b>${largo} días</b> (máximo 360). `:''}Hay que presentarlo dentro de los 30 días desde ${tipo==='diferido'?'la fecha de pago':'la emisión'}: hasta el <b>${f(venceP)}</b>.
-        ${tarde?' Se presentó tarde: el portador pierde la acción contra los endosantes.':''} La acción cambiaria prescribe al año de vencido el plazo de presentación: el <b>${f(prescr)}</b>.
+        ${tarde?' Se presentó tarde: el portador pierde la acción contra los endosantes.':''} La acción cambiaria prescribe al año ${tipo==='diferido'?'del rechazo (acá, el día en que lo presenta)':'de vencido el plazo de presentación'}: el <b>${f(prescr)}</b>.
         <br><span style="font-size:13px;color:${GRIS}">Arranca con el caso PRINTER SA de la cátedra. Probá con pago el 18/07/2025: son 395 días.</span></div></div>`;
     box.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tipo=b.dataset.t; pintar(); });
     const on = (id, set) => { const el = box.querySelector('#'+id); if(el) el.onchange = ev => { if(ev.target.value){ set(ev.target.value); pintar(); } }; };
     on('e', v => emi=v); on('p', v => pago=v); on('r', v => pres=v);
+  };
+  pintar();
+ },
+
+ /* ── B6 · ¿omisión, defraudación o delito? ─────────────────────────────── */
+ evasion(box){
+  let m=150, ardid=true, inter=false;
+  const pasos=[1,5,10,30,60,90,100,101,150,200,201,300,500,800,1000,1001,1200,1500];
+  const ent = n => n.toLocaleString('es-AR');
+  const pintar = () => {
+    const agr = ardid && (m>1000 || (inter && m>200)), sim = ardid && !agr && m>100;
+    const X = v => 40 + Math.log10(v)/Math.log10(2000)*480;
+    const t = !ardid ? 'Omisión: infracción, sin cárcel' : agr ? 'Evasión agravada: 3 años y medio a 9 de prisión' : sim ? 'Evasión simple: 2 a 6 años de prisión' : 'Defraudación: multa, sin llegar a delito';
+    const multa = ardid ? `multa de 2 a 6 veces: entre $${ent(2*m)} y $${ent(6*m)} millones (art. 46)` : `multa del 100%: $${ent(m)} millones, salvo error excusable (art. 45)`;
+    box.innerHTML = `<svg viewBox="0 0 560 128" style="width:100%">
+      <rect x="40" y="52" width="${X(100)-40}" height="18" fill="#D6F0E2"/><rect x="${X(100)}" y="52" width="${X(1000)-X(100)}" height="18" fill="#FFE8A3"/><rect x="${X(1000)}" y="52" width="${520-X(1000)}" height="18" fill="#FBD0D6"/>
+      ${[[100,'$100 M'],[200,'$200 M'],[1000,'$1.000 M']].map(([v,s])=>`<line x1="${X(v)}" y1="48" x2="${X(v)}" y2="76" stroke="${TINTA}" stroke-width="1.5"/><text x="${X(v)}" y="${v===200?106:91}" text-anchor="middle" font-size="12" font-weight="700" fill="${TINTA}">${s}</text>`).join('')}
+      <path d="M${X(m)} 50 l-8 -14 h16 z" fill="${ardid&&(sim||agr)?NO:AZU}"/><text x="${Math.max(70,Math.min(490,X(m)))}" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="${TINTA}">$${ent(m)} millones</text></svg>
+      <label class="sl">impuesto no pagado, un tributo y un año<input type="range" id="m" min="0" max="${pasos.length-1}" step="1" value="${pasos.indexOf(m)}"></label>
+      <div class="chips" style="margin:8px 0"><button class="chip ${ardid?'nom':''}" id="a">${ardid?'✓ ':''}hubo engaño</button><button class="chip ${inter?'nom':''}" id="i">${inter?'✓ ':''}usó una persona interpuesta</button></div>
+      <div class="fb on ${sim||agr?'mal':'bien'}"><div><span class="t">${t}</span>Para el fisco: ${multa}.
+        ${sim||agr?' Para el juez penal: prisión a quienes intervinieron. La multa espera a la sentencia penal (art. 20).':ardid?' No supera los $100 millones: no hay evasión simple.':' Sin ardid no hay evasión, por grande que sea el monto.'}
+        <br><span style="font-size:13px;color:${GRIS}">Montos de la Ley 27.799, vigentes en 2026. La persona interpuesta baja el piso de la agravada a $200 millones.</span></div></div>`;
+    box.querySelector('#m').oninput = ev => { m=pasos[+ev.target.value]; pintar(); };
+    box.querySelector('#a').onclick = () => { ardid=!ardid; if(!ardid) inter=false; pintar(); };
+    box.querySelector('#i').onclick = () => { inter=!inter; if(inter) ardid=true; pintar(); };
   };
   pintar();
  },

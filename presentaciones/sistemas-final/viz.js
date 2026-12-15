@@ -266,4 +266,28 @@ const VIZ = {
   };
   pintar();
  },
+
+ /* ── U8 · curva de Phillips con expectativas (ejemplo armado) ────────── */
+ phillips(box){
+  let pe=5, u=4; const un=6, b=1.5;
+  const P = plano(2,12,-4,20), f = (e,x) => e - b*(x-un);
+  const pintar = () => {
+    const p = f(pe,u), q = Math.abs(u-un)<1e-9;
+    box.innerHTML = svg(`${P.ejes('desempleo u (%)','π (%)')}
+      <line x1="${P.X(2)}" y1="${P.Y(0)}" x2="${P.X(12)}" y2="${P.Y(0)}" stroke="${LINEA}"/>
+      <line x1="${P.X(un)}" y1="${P.Y(-4)}" x2="${P.X(un)}" y2="${P.Y(20)}" stroke="${VERDE}" stroke-width="2.6"/>
+      ${P.rot(un+0.15,18.6,'largo plazo',VERDE)}${pe!==5?P.linea(x=>f(5,x),2,12,GRIS,1.6,'6 4'):''}${P.linea(x=>f(pe,x),2,12,AZU)}
+      ${P.rot(8.6,f(pe,8.6)+1.3,'corto plazo',AZU)}${P.punto(u,p,ROSA,'',dec(u,1),dec(p,1))}`)
+    + slider('u',`desempleo u · ${dec(u,1)}%`,3,9,0.5,u) + slider('pe',`inflación esperada πᵉ · ${dec(pe,1)}%`,2,12,0.5,pe)
+    + `<div class="chips" style="margin-top:10px"><button class="chip" id="aj">la gente ajusta: espera ${dec(Math.min(12,Math.max(2,p)),1)}%</button><button class="chip" id="re">empezar de nuevo</button></div>`
+    + fb(q?'En la tasa natural':u<un?'Desempleo debajo del natural':'Desempleo arriba del natural',`π = ${dec(pe,1)} − 1,5 × (${dec(u,1)} − 6) = <b>${dec(p,1)}%</b>.
+      ${q?'La inflación es la que todos esperaban: puede quedarse ahí.':u<un?'La inflación supera a la esperada. Tocá «la gente ajusta» varias veces: para no mover el desempleo, la inflación sube cada vez más.':'La inflación es menor que la esperada: así se desinfla, con el costo de más desempleo.'}
+      <br><span style="font-size:13px;color:${GRIS}">Números de ejemplo: tasa natural 6%, β = 1,5.</span>`, u>=un);
+    box.querySelector('#u').oninput = ev => { u=+ev.target.value; pintar(); };
+    box.querySelector('#pe').oninput = ev => { pe=+ev.target.value; pintar(); };
+    box.querySelector('#aj').onclick = () => { pe=Math.min(12,Math.max(2,p)); pintar(); };
+    box.querySelector('#re').onclick = () => { pe=5; u=4; pintar(); };
+  };
+  pintar();
+ },
 };

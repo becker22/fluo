@@ -274,3 +274,6 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;margi
   .stk{width:18cqw!important}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* en pantallas anchas el gráfico y sus controles entran juntos, sin bajar */
+@media (min-width: 760px) and (min-height: 480px) { #demo > svg { max-height: 40vh; } }

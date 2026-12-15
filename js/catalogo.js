@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "15/12/2026 00:04",
+ "generado": "15/12/2026 10:15",
  "materias": [
   {
    "id": "sic",
@@ -1945,6 +1945,11 @@ export const CATALOGO = {
     },
     {
      "n": 6,
+     "t": "Derecho tributario y penal tributario",
+     "sub": "Determinación de oficio, recursos, solve et repete, ejecución fiscal, infracciones y delitos, con los montos de 2026."
+    },
+    {
+     "n": 7,
      "t": "El final oral",
      "sub": "Cómo se rinde, cómo armar la exposición y los pares de conceptos que la mesa usa para repreguntar."
     }
@@ -1963,16 +1968,16 @@ export const CATALOGO = {
      "grupo": "final",
      "tipo": "app",
      "titulo": "Entrenador del final",
-     "nota": "90 preguntas en 6 bloques: diagnóstico por tema, casos de pagarés y cheques de la cátedra, ¿por qué? para la exposición y simulacro",
+     "nota": "110 preguntas en 7 bloques: diagnóstico por tema, casos de pagarés y cheques de la cátedra, ¿por qué? para la exposición y simulacro",
      "url": "materias/derecho/derecho-empresario-entrenador.html",
-     "kb": 313
+     "kb": 326
     }
    ],
    "grupos": [
     [
      "final",
      "Final · oral",
-     "Primero la presentación (teoría de los 6 bloques, artículos y casos resueltos), después el entrenador"
+     "Primero la presentación (teoría de los 7 bloques, artículos y casos resueltos), después el entrenador"
     ],
     [
      "estudiar",
@@ -2065,9 +2070,9 @@ export const CATALOGO = {
      "grupo": "final",
      "tipo": "app",
      "titulo": "Entrenador del final",
-     "nota": "73 preguntas de los TP 1 a 9 en 5 bloques: diagnóstico, ejercicios paso a paso con los números recalculados, ¿por qué? y simulacro",
+     "nota": "76 preguntas de los TP 1 a 9 en 5 bloques: diagnóstico, ejercicios paso a paso con los números recalculados, ¿por qué? y simulacro",
      "url": "materias/sistemas/sistemas-economicos-entrenador.html",
-     "kb": 297
+     "kb": 299
     }
    ],
    "grupos": [
