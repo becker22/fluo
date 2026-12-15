@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "14/12/2026 21:47",
+ "generado": "14/12/2026 22:00",
  "materias": [
   {
    "id": "sic",
@@ -1883,6 +1883,14 @@ export const CATALOGO = {
      "nota": "Las hojas originales",
      "url": "materias/finanzas/finanzas-2p-parciales.pdf",
      "kb": 1856
+    },
+    {
+     "grupo": "estudiar",
+     "tipo": "excel",
+     "titulo": "Planilla · 1er parcial",
+     "nota": "54 celdas de los TP 1 a 5 y 9 que se corrigen solas: ✔ o ✘, pistas y una hoja de soluciones",
+     "url": "materias/finanzas/finanzas-practica-excel.xlsx",
+     "kb": 25
     },
     {
      "grupo": "llevar",
