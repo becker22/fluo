@@ -16,6 +16,7 @@ const CAJA = { azul: '#E3ECFF', verde: '#DDF4E8', amarilla: '#FFF6CC', rosa: '#F
 const FRASE_PORTADA = ['Un módulo por vez.', 'Leelo una vez entero, después volvé a lo marcado.', 'Lo resaltado es lo que pregunta la cátedra.', 'Primero entender, después memorizar.', 'Último tramo: el que ordena todo lo anterior.'];
 const FRASE_CIERRE = ['Uno menos.', 'Lo que entendiste hoy ya no se va.', 'Pausa corta y seguimos.', 'Bien ahí: anotá lo que te costó.', 'Listo el parcial entero. Ahora, a practicar.'];
 
+const MOD = () => (P && P.textos && P.textos.modulo) || 'Módulo', DELMOD = () => (P && P.textos && P.textos.delModulo) || 'del módulo';
 let P, escenas = [], todas = [], i = 0, modo = 'completa', auto = null, grabador = null, tl = null;
 
 /* ══════════ componer ══════════ */
@@ -26,7 +27,7 @@ function componer(datos) {
   out.push({ tipo: 'mapa', t: 'El mapa del parcial', modos: ['completa', 'repaso', 'vision'] });
   datos.modulos.forEach((m, k) => {
     const base = { mod: m, c: m.c };
-    out.push({ ...base, tipo: 'modulo', t: `Módulo ${m.r} · ${m.t}`, frase: FRASE_PORTADA[k % FRASE_PORTADA.length], modos: ['completa', 'repaso', 'practica', 'vision'] });
+    out.push({ ...base, tipo: 'modulo', t: `${MOD()} ${m.r} · ${m.t}`, frase: FRASE_PORTADA[k % FRASE_PORTADA.length], modos: ['completa', 'repaso', 'practica', 'vision'] });
     let tema = '', fuente = '', parrafos = [];
     const volcar = () => {
       if (!parrafos.length) return;
@@ -52,16 +53,16 @@ function componer(datos) {
     const qs = m.preguntas.map((q, j) => ({ ...q, j }));
     const elegidas = new Set([...qs.filter(q => 'vf' in q).slice(0, 2), ...qs.filter(q => q.ops).slice(0, 2)].map(q => q.j));
     qs.forEach(q => out.push({ ...base, tipo: 'quiz', t: `Pregunta ${(q.q.match(/^(\d+)\)/) || [])[1] || q.j + 1} · ${q.examen}`, q, modos: elegidas.has(q.j) ? ['completa', 'practica'] : ['practica'] }));
-    out.push({ ...base, tipo: 'repaso', t: `Repaso del módulo ${m.r}`, modos: ['completa', 'repaso', 'vision'] });
-    out.push({ ...base, tipo: 'cierre', t: `Módulo ${m.r}, listo`, frase: FRASE_CIERRE[k % FRASE_CIERRE.length], ultimo: k === datos.modulos.length - 1, modos: ['completa', 'repaso', 'practica'] });
+    out.push({ ...base, tipo: 'repaso', t: `Repaso ${DELMOD()} ${m.r}`, modos: ['completa', 'repaso', 'vision'] });
+    out.push({ ...base, tipo: 'cierre', t: `${MOD()} ${m.r}, ${(P.textos && P.textos.listo) || 'listo'}`, frase: FRASE_CIERRE[k % FRASE_CIERRE.length], ultimo: k === datos.modulos.length - 1, modos: ['completa', 'repaso', 'practica'] });
   });
   out.push({ tipo: 'vision', t: 'Todo el parcial en una pantalla', modos: ['completa', 'repaso', 'vision'] });
   return out.map(e => ({ ...e, c: e.c || deck.color }));
 }
 
 /* ══════════ pintar cada tipo ══════════ */
-const kicker = e => e.mod ? `<div class="kicker a"><i></i>Módulo ${e.mod.r} · ${e.tema || e.mod.t}</div>` : '';
-const fuente = e => e.mod ? `<p class="fuente">${P.corto} · módulo ${e.mod.r} · teoría de las fichas y clases de la cátedra</p>` : '';
+const kicker = e => e.mod ? `<div class="kicker a"><i></i>${MOD()} ${e.mod.r} · ${e.tema || e.mod.t}</div>` : '';
+const fuente = e => e.mod ? `<p class="fuente">${P.corto} · ${MOD().toLowerCase()} ${e.mod.r} · ${(P.textos && P.textos.fuenteTeoria) || 'teoría de las fichas y clases de la cátedra'}</p>` : '';
 /* las cajas de la teoría no son todas definiciones: el título dice qué son */
 function rotulo(caja) {
   const [, color, tit] = caja, x = tit.toLowerCase();
@@ -95,7 +96,7 @@ const PINTA = {
   },
 
   modulo: e => `<section class="escena e-modulo" style="--m:${e.mod.c}">${patron(P.estilo)}<span class="numero" aria-hidden="true">${e.mod.r}</span>
-    <div class="kicker a"><i></i>Módulo ${e.mod.r}</div><h2 class="split">${e.mod.t}</h2><p class="sub a">${e.mod.sub}</p>
+    <div class="kicker a"><i></i>${MOD()} ${e.mod.r}</div><h2 class="split">${e.mod.t}</h2><p class="sub a">${e.mod.sub}</p>
     <p class="frase a">${e.frase}</p>${fluo('hola', { color: P.color, accesorio: P.estilo })}</section>`,
 
   concepto: e => { const L = e.ps.reduce((a, p) => a + texto(p).length, 0); return `<section class="escena e-concepto ${L > 520 ? 'largo' : L < 330 ? 'corto' : ''}">${kicker({ ...e, tema: e.parte ? e.t : e.mod.t })}
@@ -146,7 +147,7 @@ const PINTA = {
     const defs = definiciones(e.mod), ojos = []; let tt = e.mod.t;
     for (const b of e.mod.bloques) { if (b[0] === 't') tt = b[1]; if (b[0] === 'ojo') ojos.push([tt, b[1]]); }
     const carta = (frente, sub, dorso) => `<button class="tarjeta a" aria-label="${texto(frente)}"><span class="in"><span class="cara frente">${frente}<small>${sub}</small></span><span class="cara dorso">${dorso}</span></span></button>`;
-    return `<section class="escena e-repaso">${kicker({ ...e, tema: 'repaso' })}<h2 class="titulo split" style="font-size:max(24px,5.4cqmin)">Lo que te llevás del módulo ${e.mod.r}</h2>
+    return `<section class="escena e-repaso">${kicker({ ...e, tema: 'repaso' })}<h2 class="titulo split" style="font-size:max(24px,5.4cqmin)">Lo que te llevás ${DELMOD()} ${e.mod.r}</h2>
       <p class="a" style="color:var(--tinta-2)">Tocá cada tarjeta: adelante lo que tenés que poder explicar, atrás lo que dice la cátedra.</p>
       <div class="tarjetas">${defs.map(d => carta(d[2][0].toUpperCase() + d[2].slice(1), '¿qué era?', d[3])).join('')}
       ${ojos.map(([tt2, h]) => carta(tt2, 'la trampa de examen', h)).join('')}</div>

@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "14/12/2026 23:36",
+ "generado": "14/12/2026 23:58",
  "materias": [
   {
    "id": "sic",
@@ -1988,40 +1988,72 @@ export const CATALOGO = {
    "estilo": "curvas",
    "cuatri": 1,
    "libre": true,
-   "unom": "bloque",
-   "unoms": "bloques",
+   "unom": "unidad",
+   "unoms": "unidades",
    "app": "materias/sistemas/sistemas-economicos-entrenador.html",
    "tarjetas": 0,
    "unidades": [
     {
      "n": 1,
-     "t": "Fundamentos, sistemas y mercado",
-     "sub": "24 preguntas en el entrenador"
+     "t": "Economía: concepto, alcance y método",
+     "sub": "Necesidades, bienes, escasez, factores, modelos y la frontera de posibilidades de producción."
     },
     {
      "n": 2,
-     "t": "Cuentas nacionales y mercado de bienes",
-     "sub": "17 preguntas en el entrenador"
+     "t": "Los sistemas económicos",
+     "sub": "Plan y mercado, propiedad de los medios de producción, sistemas mixtos, funciones del Estado y flujo circular."
     },
     {
      "n": 3,
-     "t": "Dinero e IS-LM",
-     "sub": "13 preguntas en el entrenador"
+     "t": "El modelo de oferta y demanda",
+     "sub": "Demanda y oferta individuales y de mercado, equilibrio, desplazamientos y precios máximos y mínimos."
     },
     {
      "n": 4,
-     "t": "Inflación, desempleo y economía abierta",
-     "sub": "13 preguntas en el entrenador"
+     "t": "Cuentas nacionales",
+     "sub": "PBI, PNB, PNN, ingreso nacional y disponible; oferta y demanda agregada y global; PBI nominal y real."
     },
     {
      "n": 5,
-     "t": "Crecimiento y ciclos",
-     "sub": "6 preguntas en el entrenador"
+     "t": "El mercado de bienes",
+     "sub": "Consumo, gasto autónomo, producción de equilibrio y los multiplicadores simples y complejos."
+    },
+    {
+     "n": 6,
+     "t": "El mercado monetario",
+     "sub": "Dinero, Banco Central, base y oferta monetaria, multiplicador, política monetaria y demanda de dinero."
+    },
+    {
+     "n": 7,
+     "t": "El modelo IS-LM",
+     "sub": "Bienes y dinero a la vez: la curva IS, la curva LM, el equilibrio y las políticas fiscal y monetaria."
+    },
+    {
+     "n": 8,
+     "t": "Inflación y desempleo",
+     "sub": "Oferta agregada, indicadores del mercado de trabajo, tipos de desempleo, causas y costos de la inflación."
+    },
+    {
+     "n": 9,
+     "t": "Sector externo",
+     "sub": "Apertura, balanza de pagos, mercado cambiario, tipo de cambio real, regímenes cambiarios y Mundell-Fleming."
+    },
+    {
+     "n": 10,
+     "t": "Ciclos, crecimiento y desarrollo",
+     "sub": "Las fases del ciclo, variables pro y contracíclicas, crecimiento per cápita y desarrollo sostenible."
     }
    ],
    "examenes": [],
    "prompts": [],
    "recursos": [
+    {
+     "grupo": "final",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · teoría y práctica",
+     "nota": "Toda la teoría con ejemplos resueltos, gráficos que se mueven y preguntas",
+     "url": "presentaciones/sistemas-final/"
+    },
     {
      "grupo": "final",
      "tipo": "app",
@@ -2035,7 +2067,7 @@ export const CATALOGO = {
     [
      "final",
      "Final",
-     "Entrenador: diagnóstico por tema, ejercicios de los TP paso a paso con los números recalculados y simulacro"
+     "Primero la presentación (teoría de las 10 unidades, ejemplos resueltos y gráficos), después el entrenador"
     ],
     [
      "estudiar",
