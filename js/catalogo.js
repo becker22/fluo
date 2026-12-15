@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "15/12/2026 11:57",
+ "generado": "15/12/2026 14:08",
  "materias": [
   {
    "id": "sic",
@@ -1188,8 +1188,8 @@ export const CATALOGO = {
    "grupos": [
     [
      "final",
-     "Final libre · miércoles 16/12",
-     "Los 10 módulos: diagnóstico, todas las respuestas con su fuente, oral y plan día por día"
+     "Final libre · febrero-marzo 2027",
+     "Los 10 módulos: diagnóstico, todas las respuestas con su fuente, oral y plan en 7 sesiones"
     ],
     [
      "estudiar",
