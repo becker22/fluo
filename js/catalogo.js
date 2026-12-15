@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "14/12/2026 23:25",
+ "generado": "14/12/2026 23:36",
  "materias": [
   {
    "id": "sic",
@@ -1966,6 +1966,76 @@ export const CATALOGO = {
      "final",
      "Final · oral",
      "Entrenador: diagnóstico por tema, casos de cátedra, ¿por qué? para la exposición y simulacro"
+    ],
+    [
+     "estudiar",
+     "Para estudiar",
+     "Lo que se abre primero"
+    ],
+    [
+     "llevar",
+     "Para llevar",
+     "Planillas y archivos editables"
+    ]
+   ]
+  },
+  {
+   "id": "sistemas",
+   "nombre": "Sistemas Económicos",
+   "corto": "Sist. Económicos",
+   "color": "#0E9AA7",
+   "oscuro": "#0E9AA7",
+   "estilo": "curvas",
+   "cuatri": 1,
+   "libre": true,
+   "unom": "bloque",
+   "unoms": "bloques",
+   "app": "materias/sistemas/sistemas-economicos-entrenador.html",
+   "tarjetas": 0,
+   "unidades": [
+    {
+     "n": 1,
+     "t": "Fundamentos, sistemas y mercado",
+     "sub": "24 preguntas en el entrenador"
+    },
+    {
+     "n": 2,
+     "t": "Cuentas nacionales y mercado de bienes",
+     "sub": "17 preguntas en el entrenador"
+    },
+    {
+     "n": 3,
+     "t": "Dinero e IS-LM",
+     "sub": "13 preguntas en el entrenador"
+    },
+    {
+     "n": 4,
+     "t": "Inflación, desempleo y economía abierta",
+     "sub": "13 preguntas en el entrenador"
+    },
+    {
+     "n": 5,
+     "t": "Crecimiento y ciclos",
+     "sub": "6 preguntas en el entrenador"
+    }
+   ],
+   "examenes": [],
+   "prompts": [],
+   "recursos": [
+    {
+     "grupo": "final",
+     "tipo": "app",
+     "titulo": "Entrenador del final",
+     "nota": "73 preguntas de los TP 1 a 9 en 5 bloques: diagnóstico, ejercicios paso a paso con los números recalculados, ¿por qué? y simulacro",
+     "url": "materias/sistemas/sistemas-economicos-entrenador.html",
+     "kb": 297
+    }
+   ],
+   "grupos": [
+    [
+     "final",
+     "Final",
+     "Entrenador: diagnóstico por tema, ejercicios de los TP paso a paso con los números recalculados y simulacro"
     ],
     [
      "estudiar",
