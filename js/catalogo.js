@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "14/12/2026 21:34",
+ "generado": "14/12/2026 21:47",
  "materias": [
   {
    "id": "sic",
@@ -1630,6 +1630,14 @@ export const CATALOGO = {
      "kb": 1363
     },
     {
+     "grupo": "final",
+     "tipo": "app",
+     "titulo": "Entrenador de las unidades 1 a 4",
+     "nota": "1ª parte del libre: diagnóstico por tema, casos de los TP paso a paso, calculadora y simulacro",
+     "url": "materias/estadistica/estadistica-entrenador-1p.html",
+     "kb": 287
+    },
+    {
      "grupo": "2p",
      "tipo": "app",
      "titulo": "Entrenador del 2do parcial",
@@ -1679,7 +1687,33 @@ export const CATALOGO = {
     }
    ],
    "notebook": "https://notebook.google.com/notebook/8591b8cb-1ff5-45ff-99b7-668523150cfb",
-   "grupos": null
+   "grupos": [
+    [
+     "final",
+     "Final libre · 1ª parte (unidades 1 a 4)",
+     "Lo nuevo: diagnóstico por tema, casos de los TP y calculadora"
+    ],
+    [
+     "estudiar",
+     "Para estudiar",
+     "Lo que se abre primero"
+    ],
+    [
+     "2p",
+     "Segundo parcial · 2ª parte del libre",
+     "Intervalos y pruebas de hipótesis"
+    ],
+    [
+     "1p",
+     "Primer parcial",
+     "Simulacros y repaso"
+    ],
+    [
+     "llevar",
+     "Para llevar",
+     "Planillas y archivos editables"
+    ]
+   ]
   },
   {
    "id": "finanzas",
