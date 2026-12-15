@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "14/12/2026 21:03",
+ "generado": "14/12/2026 21:34",
  "materias": [
   {
    "id": "sic",
@@ -672,7 +672,7 @@ export const CATALOGO = {
      "titulo": "Entrenador de los dos parciales",
      "nota": "Diagnóstico por tema, ejercicios paso a paso, ¿por qué? y simulacro",
      "url": "materias/micro/micro-entrenador.html",
-     "kb": 356
+     "kb": 363
     },
     {
      "grupo": "llevar",
