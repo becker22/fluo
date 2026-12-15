@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "14/12/2026 22:00",
+ "generado": "14/12/2026 23:25",
  "materias": [
   {
    "id": "sic",
@@ -1903,6 +1903,81 @@ export const CATALOGO = {
    ],
    "notebook": "https://notebook.google.com/notebook/7d72e303-e4c8-4a1a-8698-385179b892f7",
    "grupos": null
+  },
+  {
+   "id": "derecho",
+   "nombre": "Derecho Empresario",
+   "corto": "Derecho",
+   "color": "#B5485D",
+   "oscuro": "#B5485D",
+   "estilo": "birrete",
+   "cuatri": 1,
+   "libre": true,
+   "unom": "bloque",
+   "unoms": "bloques",
+   "app": "materias/derecho/derecho-empresario-entrenador.html",
+   "tarjetas": 0,
+   "unidades": [
+    {
+     "n": 1,
+     "t": "Sociedades: parte general",
+     "sub": "24 preguntas en el entrenador"
+    },
+    {
+     "n": 2,
+     "t": "Órganos, reorganización y disolución",
+     "sub": "27 preguntas en el entrenador"
+    },
+    {
+     "n": 3,
+     "t": "Empresa y establecimiento",
+     "sub": "9 preguntas en el entrenador"
+    },
+    {
+     "n": 4,
+     "t": "Contratos",
+     "sub": "9 preguntas en el entrenador"
+    },
+    {
+     "n": 5,
+     "t": "Títulos valores y cheque",
+     "sub": "11 preguntas en el entrenador"
+    },
+    {
+     "n": 6,
+     "t": "Para el oral",
+     "sub": "10 preguntas en el entrenador"
+    }
+   ],
+   "examenes": [],
+   "prompts": [],
+   "recursos": [
+    {
+     "grupo": "final",
+     "tipo": "app",
+     "titulo": "Entrenador del final",
+     "nota": "90 preguntas en 6 bloques: diagnóstico por tema, casos de pagarés y cheques de la cátedra, ¿por qué? para la exposición y simulacro",
+     "url": "materias/derecho/derecho-empresario-entrenador.html",
+     "kb": 313
+    }
+   ],
+   "grupos": [
+    [
+     "final",
+     "Final · oral",
+     "Entrenador: diagnóstico por tema, casos de cátedra, ¿por qué? para la exposición y simulacro"
+    ],
+    [
+     "estudiar",
+     "Para estudiar",
+     "Lo que se abre primero"
+    ],
+    [
+     "llevar",
+     "Para llevar",
+     "Planillas y archivos editables"
+    ]
+   ]
   }
  ],
  "frases": [

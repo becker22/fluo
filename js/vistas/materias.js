@@ -29,13 +29,14 @@ function recurso(r, m) {
 }
 
 function lista(el) {
-  const ms = materias(), cat = ms.filter(m => m.ilus), propias = ms.filter(m => !m.ilus);
+  const ms = materias(), cat = ms.filter(m => m.ilus), libres = ms.filter(m => m.libre), propias = ms.filter(m => !m.ilus && !m.libre);
   const cuatris = [...new Set(cat.map(m => m.cuatri))].sort((a, b) => b - a);
   el.innerHTML = `<div class="vista">
     <div class="encab"><div><h1>Tus materias</h1><p class="bajada">El anillo es cuánto del cuestionario de la app ya hiciste en este navegador. Abajo de cada una, lo que te toca.</p></div>
       <a class="btn" href="#/nueva">${ico('plus')}Nueva materia</a></div>
     ${cuatris.map(c => `<h2 class="cm-cuatri">${c === 2 ? 'Segundo cuatrimestre · en curso' : c === 1 ? 'Primer cuatrimestre' : c + 'º cuatrimestre'}</h2>
       <div class="cm-grilla">${cat.filter(m => m.cuatri === c).map(tarjeta).join('')}</div>`).join('')}
+    ${libres.length ? `<h2 class="cm-cuatri">Para rendir libre · febrero 2027</h2><div class="estante">${libres.map(tapa).join('')}</div>` : ''}
     ${propias.length ? `<h2 class="cm-cuatri">Las que agregaste</h2><div class="estante">${propias.map(tapa).join('')}</div>` : ''}
     <p class="pie-cat">Material actualizado el ${esc(CATALOGO.generado)}</p></div>`;
   vivo(el);
@@ -57,7 +58,7 @@ function mundo(el, id) {
     <a class="volver" href="#/materias">${ico('caret-left')}Materias</a>
     <header class="mundo-hero${m.ilus ? ' con-ilus' : ''}" style="--co:${m.oscuro || m.color}">${m.ilus ? '' : patron(m.estilo)}
       <div><p class="corto-h">${esc(m.corto)}${m.cuatri ? ` · ${m.cuatri}º cuatrimestre` : ''}</p><h1>${titular(m)}</h1>
-        <p class="bajada">${m.unidades?.length ? `${m.unidades.length} unidades` : ''}${m.tarjetas ? ` · ${m.tarjetas} tarjetas en la app` : ''}${prox ? ` · próxima clase ${prox.k === 0 ? 'hoy' : prox.k === 1 ? 'mañana' : 'el ' + DIAS[deIso(prox.fecha).getDay()]} a las ${prox.ini}` : ''}</p>
+        <p class="bajada">${m.unidades?.length ? `${m.unidades.length} ${m.unoms || 'unidades'}` : ''}${m.tarjetas ? ` · ${m.tarjetas} tarjetas en la app` : ''}${prox ? ` · próxima clase ${prox.k === 0 ? 'hoy' : prox.k === 1 ? 'mañana' : 'el ' + DIAS[deIso(prox.fecha).getDay()]} a las ${prox.ini}` : ''}</p>
         <div class="fila acciones-h">
           ${app ? `<a class="btn" href="${app.url}">${ico('play')}Estudiar</a>` : ''}
           ${pro ? `<a class="btn sec" href="${pro.url}">${ico('sparkle')}Presentación Pro</a>` : m.pres ? `<a class="btn sec" href="${m.pres}">${ico('presentation-chart')}Presentación</a>` : ''}
