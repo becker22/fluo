@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "14/12/2026 23:58",
+ "generado": "15/12/2026 00:04",
  "materias": [
   {
    "id": "sic",
@@ -1921,37 +1921,44 @@ export const CATALOGO = {
     {
      "n": 1,
      "t": "Sociedades: parte general",
-     "sub": "24 preguntas en el entrenador"
+     "sub": "Concepto y elementos, tipos y responsabilidad, constitución e inscripción, Sección IV, SAS y unipersonal."
     },
     {
      "n": 2,
      "t": "Órganos, reorganización y disolución",
-     "sub": "27 preguntas en el entrenador"
+     "sub": "Asamblea, administración y representación, fiscalización, transformación, fusión, escisión, disolución y liquidación."
     },
     {
      "n": 3,
      "t": "Empresa y establecimiento",
-     "sub": "9 preguntas en el entrenador"
+     "sub": "Empresa, empresario y establecimiento; transferencia del fondo de comercio y propiedad industrial."
     },
     {
      "n": 4,
      "t": "Contratos",
-     "sub": "9 preguntas en el entrenador"
+     "sub": "Agencia, concesión, distribución y franquicia; compraventa, comodato, fianza, leasing, fideicomiso y donación."
     },
     {
      "n": 5,
      "t": "Títulos valores y cheque",
-     "sub": "11 preguntas en el entrenador"
+     "sub": "Caracteres, letra de cambio, pagaré, endoso, aval y protesto; cheque común y de pago diferido."
     },
     {
      "n": 6,
-     "t": "Para el oral",
-     "sub": "10 preguntas en el entrenador"
+     "t": "El final oral",
+     "sub": "Cómo se rinde, cómo armar la exposición y los pares de conceptos que la mesa usa para repreguntar."
     }
    ],
    "examenes": [],
    "prompts": [],
    "recursos": [
+    {
+     "grupo": "final",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · teoría y práctica",
+     "nota": "Toda la teoría con ejemplos resueltos, gráficos que se mueven y preguntas",
+     "url": "presentaciones/derecho-final/"
+    },
     {
      "grupo": "final",
      "tipo": "app",
@@ -1965,7 +1972,7 @@ export const CATALOGO = {
     [
      "final",
      "Final · oral",
-     "Entrenador: diagnóstico por tema, casos de cátedra, ¿por qué? para la exposición y simulacro"
+     "Primero la presentación (teoría de los 6 bloques, artículos y casos resueltos), después el entrenador"
     ],
     [
      "estudiar",
