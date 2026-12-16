@@ -14,19 +14,20 @@ const texto = h => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').
 const CAJA = { azul: '#E3ECFF', verde: '#DDF4E8', amarilla: '#FFF6CC', rosa: '#FDE3EF' };
 /* frases sólo en la portada de módulo y en los cierres (memoria «Frases por momento») */
 const FRASE_PORTADA = ['Un módulo por vez.', 'Leelo una vez entero, después volvé a lo marcado.', 'Lo resaltado es lo que pregunta la cátedra.', 'Primero entender, después memorizar.', 'Último tramo: el que ordena todo lo anterior.'];
+const EX = () => /-final$/.test(P.id) ? 'final' : 'parcial';   // qué se rinde con esta presentación
 const FRASE_CIERRE = ['Uno menos.', 'Lo que entendiste hoy ya no se va.', 'Pausa corta y seguimos.', 'Bien ahí: anotá lo que te costó.', 'Listo el parcial entero. Ahora, a practicar.'];
 
 const MOD = () => (P && P.textos && P.textos.modulo) || 'Módulo', DELMOD = () => (P && P.textos && P.textos.delModulo) || 'del módulo';
 let P, escenas = [], todas = [], i = 0, modo = 'completa', auto = null, grabador = null, tl = null;
 
-const fraseFinal = () => P.resueltos ? 'Todos los TP, resueltos. Ahora hacelos sin mirar.' : FRASE_CIERRE.at(-1);
+const fraseFinal = () => P.resueltos ? 'Todos los TP, resueltos. Ahora hacelos sin mirar.' : `Listo el ${EX()} entero. Ahora, a practicar.`;
 
 /* ══════════ componer ══════════ */
 function componer(datos) {
   const out = [];
   const deck = { color: datos.color };
   out.push({ tipo: 'portada', t: 'Portada', modos: ['completa', 'repaso', 'practica', 'vision'] });
-  out.push({ tipo: 'mapa', t: P.resueltos ? 'El mapa de los TP' : 'El mapa del parcial', modos: ['completa', 'repaso', 'vision'] });
+  out.push({ tipo: 'mapa', t: P.resueltos ? 'El mapa de los TP' : `El mapa del ${EX()}`, modos: ['completa', 'repaso', 'vision'] });
   datos.modulos.forEach((m, k) => {
     const base = { mod: m, c: m.c };
     out.push({ ...base, tipo: 'modulo', t: `${MOD()} ${m.r} · ${m.t}`, frase: FRASE_PORTADA[k % FRASE_PORTADA.length], modos: ['completa', 'repaso', 'practica', 'vision'] });
@@ -44,10 +45,10 @@ function componer(datos) {
       if (k2 === 't') { tema = b[1]; fuente = b[2] || ''; }
       else if (k2 === 'p') parrafos.push(b[1]);
       else if (k2 === 'caja') out.push({ ...base, tipo: 'definicion', t: b[2], def: b[3], color: b[1], rot: rotulo(b), tema, fuente, modos: esConcepto(b) ? ['completa', 'repaso', 'vision'] : ['completa'] });
-      else if (k2 === 'tabla') out.push({ ...base, tipo: 'tabla', t: b[1].map(texto).join(' · '), cab: b[1], filas: b[2], nota: b[3] || '', tema, fuente, modos: ['completa', 'repaso'] });
+      else if (k2 === 'tabla') out.push({ ...base, tipo: 'tabla', t: b[1].map(texto).filter(Boolean).join(' · '), cab: b[1], filas: b[2], nota: b[3] || '', tema, fuente, modos: ['completa', 'repaso'] });
       else if (k2 === 'pasos') out.push({ ...base, tipo: 'pasos', t: b[1], pasos: b[2], tema, fuente, modos: ['completa', 'repaso'] });
       else if (k2 === 'dato') out.push({ ...base, tipo: 'dato', t: 'Un dato', html: b[1], tema, fuente, modos: ['completa', 'vision'] });
-      else if (k2 === 'ojo') out.push({ ...base, tipo: 'ojo', t: 'Ojo en el parcial', html: b[1], tit: b[2] || '', tema, fuente, modos: ['completa', 'repaso'] });
+      else if (k2 === 'ojo') out.push({ ...base, tipo: 'ojo', t: `Ojo en el ${EX()}`, html: b[1], tit: b[2] || '', tema, fuente, modos: ['completa', 'repaso'] });
       else if (k2 === 'ej') out.push({ ...base, tipo: 'ejercicio', t: b[1], enun: b[2], pasos: b[3], res: b[4] || '', fig: b[5] || '', ap: b[6] || '', tema, fuente, modos: ['completa', 'practica'] });
       else if (k2 === 'hoja') out.push({ ...base, tipo: 'hoja', t: b[1], html: b[2], tema, fuente, modos: ['completa', 'practica'] });
       else if (k2 === 'viz' && typeof VIZ !== 'undefined' && VIZ[b[1]]) out.push({ ...base, tipo: 'demo', t: 'Probalo', viz: b[1], tema, modos: ['completa'] });
@@ -60,7 +61,7 @@ function componer(datos) {
     if (!P.resueltos || definiciones(m).length + m.bloques.filter(b => b[0] === 'ojo').length) out.push({ ...base, tipo: 'repaso', t: `Repaso ${DELMOD()} ${m.r}`, modos: ['completa', 'repaso', 'vision'] });
     out.push({ ...base, tipo: 'cierre', t: `${MOD()} ${m.r}, ${(P.textos && P.textos.listo) || 'listo'}`, frase: k === datos.modulos.length - 1 ? fraseFinal() : FRASE_CIERRE[k % (FRASE_CIERRE.length - 1)], ultimo: k === datos.modulos.length - 1, modos: ['completa', 'repaso', 'practica'] });
   });
-  if (!P.resueltos || datos.modulos.some(m => definiciones(m).length)) out.push({ tipo: 'vision', t: P.resueltos ? `Las claves de todos los ${MOD() === 'TP' ? 'TP' : MOD().toLowerCase() + 's'}` : 'Todo el parcial en una pantalla', modos: ['completa', 'repaso', 'vision'] });
+  if (!P.resueltos || datos.modulos.some(m => definiciones(m).length)) out.push({ tipo: 'vision', t: P.resueltos ? `Las claves de todos los ${MOD() === 'TP' ? 'TP' : MOD().toLowerCase() + 's'}` : `Todo el ${EX()} en una pantalla`, modos: ['completa', 'repaso', 'vision'] });
   return out.map(e => ({ ...e, c: e.c || deck.color }));
 }
 
@@ -138,7 +139,7 @@ const PINTA = {
 
   hoja: e => `<section class="escena e-hoja">${kicker(e)}<h2 class="titulo a">${e.t}</h2><div class="hoja-p a" tabindex="0">${e.html}</div>${fuente(e)}</section>`,
 
-  ojo: e => `<section class="escena e-ojo"><div>${kicker(e)}<h2 class="split">${e.tit ? e.tit[0].toUpperCase() + e.tit.slice(1) : P.resueltos ? 'Ojo con esto' : 'Ojo en el parcial'}</h2><p class="texto a">${e.html}</p></div>
+  ojo: e => `<section class="escena e-ojo"><div>${kicker(e)}<h2 class="split">${e.tit ? e.tit[0].toUpperCase() + e.tit.slice(1) : P.resueltos ? 'Ojo con esto' : `Ojo en el ${EX()}`}</h2><p class="texto a">${e.html}</p></div>
     ${fluo('foco', { color: P.color, accesorio: P.estilo })}${fuente(e)}</section>`,
 
   demo: e => `<section class="escena e-demo">${kicker(e)}<h2 class="titulo split" style="font-size:max(24px,5cqmin)">Probalo vos</h2>
@@ -162,7 +163,7 @@ const PINTA = {
     for (const b of e.mod.bloques) { if (b[0] === 't') tt = b[1]; if (b[0] === 'ojo') ojos.push([tt, b[1]]); }
     const carta = (frente, sub, dorso) => `<button class="tarjeta a" aria-label="${texto(frente)}"><span class="in"><span class="cara frente">${frente}<small>${sub}</small></span><span class="cara dorso">${dorso}</span></span></button>`;
     return `<section class="escena e-repaso">${kicker({ ...e, tema: 'repaso' })}<h2 class="titulo split" style="font-size:max(24px,5.4cqmin)">Lo que te llevás ${DELMOD()} ${e.mod.r}</h2>
-      <p class="a" style="color:var(--tinta-2)">Tocá cada tarjeta: adelante lo que tenés que poder explicar, atrás lo que dice la cátedra.</p>
+      <p class="a" style="color:var(--tinta-2)">Tocá cada tarjeta: adelante lo que tenés que poder explicar, atrás la respuesta.</p>
       <div class="tarjetas">${defs.map(d => carta(d[2][0].toUpperCase() + d[2].slice(1), '¿qué era?', d[3])).join('')}
       ${ojos.map(([tt2, h]) => carta(tt2, 'la trampa de examen', h)).join('')}</div>
       ${STK('repaso')}</section>`;
@@ -174,10 +175,11 @@ const PINTA = {
     ${STK('logro')}${fluo('fiesta', { color: P.color, accesorio: P.estilo })}</section>`,
 
   vision: () => {
-    const notas = P.modulos.flatMap(m => definiciones(m).slice(0, P.modulos.length > 8 ? 1 : 2).map(d => ({ m, d })));
-    const linea = h => { const s = texto(h).split('. ')[0]; return s.length > 96 ? s.slice(0, 94).replace(/\s\S*$/, '') + '…' : s.replace(/\.$/, '') + '.'; };
+    const juntar = n => P.modulos.flatMap(m => definiciones(m).slice(0, n).map(d => ({ m, d })));
+    const dos = juntar(2), notas = P.modulos.length > 8 || dos.length > 14 ? juntar(1) : dos;   // más de 14 no entran en la pantalla
+    const linea = h => { const s = texto(h).split(/(?<!\barts?|\binc)\. /)[0]; return s.length > 96 ? s.slice(0, 94).replace(/\s\S*$/, '') + '…' : s.replace(/\.$/, '') + '.'; };
     return `<section class="escena e-vision"><div class="kicker a"><i></i>${P.corto} · ${P.titulo}</div>
-      <h2 class="split">${P.resueltos ? `Las claves de todos los ${MOD() === 'TP' ? 'TP' : MOD().toLowerCase() + 's'}` : 'Todo el parcial en una pantalla'}</h2>
+      <h2 class="split">${P.resueltos ? `Las claves de todos los ${MOD() === 'TP' ? 'TP' : MOD().toLowerCase() + 's'}` : `Todo el ${EX()} en una pantalla`}</h2>
       <div class="collage">${notas.map(({ m, d }) => `<div class="postit a" style="--c:${m.c}"><b style="font-size:max(14px,2.4cqmin)">${m.r} · ${d[2]}</b>${linea(d[3])}</div>`).join('')}</div>
       <p class="frase a">${fraseFinal()}</p></section>`;
   },
@@ -350,7 +352,7 @@ function indice() {
   x.innerHTML = `<div class="panel" role="dialog" aria-label="Índice"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Índice</h2><button class="bt-c" data-cerrar aria-label="Cerrar" style="border:0;background:none;cursor:pointer;font-size:22px">${ico('x')}</button></div>
     <div class="modos">${[['completa', 'Completa'], ['repaso', 'Repaso rápido'], ['practica', (P.textos && P.textos.modoPractica) || 'Sólo preguntas'], ['vision', 'Vision board']].map(([k, t]) => `<button data-modo="${k}" aria-pressed="${modo === k}">${t}</button>`).join('')}</div>
     ${porMod.filter(g => g.es.length).map(g => `<details ${g.es.some(x2 => x2.k === i) ? 'open' : ''}><summary><i style="--c:${g.c}"></i>${g.t}</summary><ol>${g.es.map(({ e, k }) => `<li><button data-ir="${k}" aria-current="${k === i}">${e.t}</button></li>`).join('')}</ol></details>`).join('')}
-    <div class="acc"><button data-grabar>${ico('record')} Grabar este módulo en video</button><button data-grabar-vision>${ico('video-camera')} Video con ${P.resueltos ? 'todas las claves' : 'el vision board del parcial'}</button>
+    <div class="acc"><button data-grabar>${ico('record')} Grabar este módulo en video</button><button data-grabar-vision>${ico('video-camera')} Video con ${P.resueltos ? 'todas las claves' : `el vision board del ${EX()}`}</button>
     <p>El video se graba desde esta pestaña con música lofi generada en el momento; elegí «esta pestaña» cuando el navegador pregunte. Se baja como .webm.</p></div></div>`;
   x.hidden = false;
   $('[data-cerrar]', x).onclick = () => (x.hidden = true);

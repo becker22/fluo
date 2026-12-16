@@ -267,6 +267,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;margi
   .tabla-p .fila-t{grid-template-columns:1fr}
   .tabla-p .cab{display:none}
   .tabla-p .celda[data-cab]::before{content:attr(data-cab);display:block;font:700 12px/1.2 var(--texto);color:var(--m);margin-bottom:4px}
+  .tabla-p .celda[data-cab=""]::before{content:none}.tabla-p .celda[data-cab=""]{font-weight:700;margin-top:6px;background:color-mix(in srgb,var(--m) 12%,var(--carta,#fff))}
   .e-dato .cifra{width:52cqw;height:52cqw;justify-self:center}
   .opciones.vf{grid-template-columns:1fr 1fr}
   .e-ojo .fluo{width:30cqw}
@@ -328,3 +329,9 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;margi
   .ej-acc{z-index:2}.ej-acc::after{content:'';position:absolute;left:-6cqw;right:-6cqw;top:100%;height:32cqw;background:var(--papel);pointer-events:none}
 }
 @media (orientation:landscape){.e-mapa .postits.muchos{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqmin;font-size:.84em}}
+
+/* ── preguntas largas en pantalla ancha: cinco opciones o más van en dos columnas, y si igual no entra, se puede bajar ── */
+@media (min-width:821px){
+  .e-quiz{align-content:safe center;overflow-y:auto;scrollbar-width:thin}
+  .e-quiz .opciones:has(> :nth-child(5)){grid-template-columns:1fr 1fr}
+}

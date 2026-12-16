@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "15/12/2026 22:26",
+ "generado": "16/12/2026 02:18",
  "materias": [
   {
    "id": "sic",
@@ -2122,6 +2122,90 @@ export const CATALOGO = {
      "final",
      "Final",
      "En este orden: la teoría de las 10 unidades, los TP resueltos paso a paso y el entrenador"
+    ],
+    [
+     "estudiar",
+     "Para estudiar",
+     "Lo que se abre primero"
+    ],
+    [
+     "llevar",
+     "Para llevar",
+     "Planillas y archivos editables"
+    ]
+   ]
+  },
+  {
+   "id": "intro",
+   "nombre": "Introducción al Derecho",
+   "corto": "Intro. Derecho",
+   "color": "#4F46E5",
+   "oscuro": "#4F46E5",
+   "estilo": "birrete",
+   "cuatri": 2,
+   "libre": true,
+   "unom": "bloque",
+   "unoms": "bloques",
+   "app": null,
+   "tarjetas": 0,
+   "unidades": [
+    {
+     "n": 1,
+     "t": "El Derecho, la Constitución y la ley",
+     "sub": "Capítulo I · puntos 1 a 5. Derecho, justicia y moral; fuentes; Constitución; Estado; la ley y cómo se ejercen los derechos."
+    },
+    {
+     "n": 2,
+     "t": "La persona humana",
+     "sub": "Capítulo II · puntos 6 a 9. Capacidad, menores, restricciones, nombre, domicilio, ausencia, muerte, tutela y curatela."
+    },
+    {
+     "n": 3,
+     "t": "La persona jurídica",
+     "sub": "Capítulo II · puntos 10 y 11. Personalidad, clases, atributos, asociaciones civiles, simples asociaciones y fundaciones."
+    },
+    {
+     "n": 4,
+     "t": "Bienes, vivienda y familia",
+     "sub": "Capítulo III · puntos 12 y 13. Derechos de propiedad, cosas, garantía común, vivienda, matrimonio y convivencia."
+    },
+    {
+     "n": 5,
+     "t": "Hechos y actos jurídicos",
+     "sub": "Capítulo IV · puntos 14 a 17. Voluntad y sus vicios, forma y prueba, lesión, simulación y fraude, modalidades, nulidad."
+    },
+    {
+     "n": 6,
+     "t": "Obligaciones: garantía y clases",
+     "sub": "Capítulo V · puntos 18 a 21. Acciones del acreedor; dar, hacer y no hacer; dinero; cláusula penal; varios deudores."
+    },
+    {
+     "n": 7,
+     "t": "Daños, pago y prescripción",
+     "sub": "Capítulo V · puntos 22 a 26. Responsabilidad civil, pago y mora, otros modos de extinción, prescripción y caducidad."
+    },
+    {
+     "n": 8,
+     "t": "Contratos y consumidores",
+     "sub": "Capítulo VI · puntos 27 a 29. Consentimiento, adhesión, relación de consumo, cláusulas abusivas y responsabilidad del proveedor."
+    }
+   ],
+   "examenes": [],
+   "prompts": [],
+   "recursos": [
+    {
+     "grupo": "final",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · teoría y práctica",
+     "nota": "Toda la teoría con ejemplos resueltos, gráficos que se mueven y preguntas",
+     "url": "presentaciones/intro-final/"
+    }
+   ],
+   "grupos": [
+    [
+     "final",
+     "Final",
+     "La teoría de los 29 puntos del programa, en 8 bloques, con práctica propia"
     ],
     [
      "estudiar",
