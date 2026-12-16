@@ -60,7 +60,7 @@ function componer(datos) {
     if (!P.resueltos || definiciones(m).length + m.bloques.filter(b => b[0] === 'ojo').length) out.push({ ...base, tipo: 'repaso', t: `Repaso ${DELMOD()} ${m.r}`, modos: ['completa', 'repaso', 'vision'] });
     out.push({ ...base, tipo: 'cierre', t: `${MOD()} ${m.r}, ${(P.textos && P.textos.listo) || 'listo'}`, frase: k === datos.modulos.length - 1 ? fraseFinal() : FRASE_CIERRE[k % (FRASE_CIERRE.length - 1)], ultimo: k === datos.modulos.length - 1, modos: ['completa', 'repaso', 'practica'] });
   });
-  if (!P.resueltos || datos.modulos.some(m => definiciones(m).length)) out.push({ tipo: 'vision', t: P.resueltos ? 'Las claves de todos los TP' : 'Todo el parcial en una pantalla', modos: ['completa', 'repaso', 'vision'] });
+  if (!P.resueltos || datos.modulos.some(m => definiciones(m).length)) out.push({ tipo: 'vision', t: P.resueltos ? `Las claves de todos los ${MOD() === 'TP' ? 'TP' : MOD().toLowerCase() + 's'}` : 'Todo el parcial en una pantalla', modos: ['completa', 'repaso', 'vision'] });
   return out.map(e => ({ ...e, c: e.c || deck.color }));
 }
 
@@ -177,7 +177,7 @@ const PINTA = {
     const notas = P.modulos.flatMap(m => definiciones(m).slice(0, P.modulos.length > 8 ? 1 : 2).map(d => ({ m, d })));
     const linea = h => { const s = texto(h).split('. ')[0]; return s.length > 96 ? s.slice(0, 94).replace(/\s\S*$/, '') + '…' : s.replace(/\.$/, '') + '.'; };
     return `<section class="escena e-vision"><div class="kicker a"><i></i>${P.corto} · ${P.titulo}</div>
-      <h2 class="split">${P.resueltos ? 'Las claves de todos los TP' : 'Todo el parcial en una pantalla'}</h2>
+      <h2 class="split">${P.resueltos ? `Las claves de todos los ${MOD() === 'TP' ? 'TP' : MOD().toLowerCase() + 's'}` : 'Todo el parcial en una pantalla'}</h2>
       <div class="collage">${notas.map(({ m, d }) => `<div class="postit a" style="--c:${m.c}"><b style="font-size:max(14px,2.4cqmin)">${m.r} · ${d[2]}</b>${linea(d[3])}</div>`).join('')}</div>
       <p class="frase a">${fraseFinal()}</p></section>`;
   },

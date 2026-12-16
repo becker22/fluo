@@ -132,7 +132,7 @@ const VIZ = {
       <label class="sl">fecha en que lo presenta <input type="date" id="r" value="${pres}"></label>
       <div class="fb on ${malo||tarde||antes?'mal':'bien'}"><div><span class="t">${malo?'Rechazado: más de 360 días':antes?'Todavía no se puede cobrar':tarde?'Presentado fuera de plazo':'En plazo'}</span>
         ${tipo==='diferido'?`Entre emisión y pago hay <b>${largo} días</b> (máximo 360). `:''}Hay que presentarlo dentro de los 30 días desde ${tipo==='diferido'?'la fecha de pago':'la emisión'}: hasta el <b>${f(venceP)}</b>.
-        ${tarde?' Se presentó tarde: el portador pierde la acción contra los endosantes.':''} La acción cambiaria prescribe al año ${tipo==='diferido'?'del rechazo (acá, el día en que lo presenta)':'de vencido el plazo de presentación'}: el <b>${f(prescr)}</b>.
+        ${tarde?' Se presentó tarde: se perjudica la acción cambiaria (art. 38) y queda la causal.':''} La acción cambiaria prescribe al año ${tipo==='diferido'?'del rechazo (acá, el día en que lo presenta)':'de vencido el plazo de presentación'}: el <b>${f(prescr)}</b>.
         <br><span style="font-size:13px;color:${GRIS}">Arranca con el caso PRINTER SA de la cátedra. Probá con pago el 18/07/2025: son 395 días.</span></div></div>`;
     box.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tipo=b.dataset.t; pintar(); });
     const on = (id, set) => { const el = box.querySelector('#'+id); if(el) el.onchange = ev => { if(ev.target.value){ set(ev.target.value); pintar(); } }; };

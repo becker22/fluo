@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "15/12/2026 21:29",
+ "generado": "15/12/2026 22:23",
  "materias": [
   {
    "id": "sic",
@@ -1994,6 +1994,13 @@ export const CATALOGO = {
     },
     {
      "grupo": "final",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · casos resueltos",
+     "nota": "Los casos paso a paso: lo hacés en tu hoja y después destapás",
+     "url": "presentaciones/derecho-practica/"
+    },
+    {
+     "grupo": "final",
      "tipo": "app",
      "titulo": "Entrenador del final",
      "nota": "110 preguntas en 7 bloques: diagnóstico por tema, casos de pagarés y cheques de la cátedra, ¿por qué? para la exposición y simulacro",
@@ -2005,7 +2012,7 @@ export const CATALOGO = {
     [
      "final",
      "Final · oral",
-     "Primero la presentación (teoría de los 7 bloques, artículos y casos resueltos), después el entrenador"
+     "En este orden: la teoría de los 7 bloques, los casos resueltos paso a paso y el entrenador"
     ],
     [
      "estudiar",
@@ -2098,7 +2105,7 @@ export const CATALOGO = {
      "grupo": "final",
      "tipo": "pro",
      "titulo": "Presentación Pro · prácticas resueltas",
-     "nota": "Los TP paso a paso: hacés el ejercicio en tu hoja y después destapás",
+     "nota": "Los TP paso a paso: lo hacés en tu hoja y después destapás",
      "url": "presentaciones/sistemas-practica/"
     },
     {
