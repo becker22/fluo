@@ -1,6 +1,6 @@
 /* lo escribe armar.py: no editar a mano */
 export const CATALOGO = {
- "generado": "15/12/2026 14:08",
+ "generado": "15/12/2026 21:29",
  "materias": [
   {
    "id": "sic",
@@ -2096,6 +2096,13 @@ export const CATALOGO = {
     },
     {
      "grupo": "final",
+     "tipo": "pro",
+     "titulo": "Presentación Pro · prácticas resueltas",
+     "nota": "Los TP paso a paso: hacés el ejercicio en tu hoja y después destapás",
+     "url": "presentaciones/sistemas-practica/"
+    },
+    {
+     "grupo": "final",
      "tipo": "app",
      "titulo": "Entrenador del final",
      "nota": "76 preguntas de los TP 1 a 9 en 5 bloques: diagnóstico, ejercicios paso a paso con los números recalculados, ¿por qué? y simulacro",
@@ -2107,7 +2114,7 @@ export const CATALOGO = {
     [
      "final",
      "Final",
-     "Primero la presentación (teoría de las 10 unidades, ejemplos resueltos y gráficos), después el entrenador"
+     "En este orden: la teoría de las 10 unidades, los TP resueltos paso a paso y el entrenador"
     ],
     [
      "estudiar",
